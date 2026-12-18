@@ -153,3 +153,31 @@ export const agroProducts: AgroProduct[] = [
     name: "রেড নেপিয়ার (লাল ঘাস) কাটিং",
     description:
       "পুষ্টিগুণ ও খনিজ সমৃদ্ধ উচ্চফলনশীল রেড নেপিয়ার ঘাসের সতেজ কাটিং, যেকোনো উঁচু জমিতে সহজেই চাষযোগ্য।",
+    packInfo: "৫০০ পিস বান্ডিল",
+    image:
+      "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700&auto=format&fit=crop",
+  },
+
+  // 4. Poultry Litter & Others
+  {
+    id: "poultry-litter-dry",
+    categoryId: "poultry-other",
+    name: "শুকনো ও শোধিত পোল্ট্রি লিটার",
+    description:
+      "মাছের খামার ও ফসলি জমির উর্বরতা বাড়াতে প্রক্রিয়াজাত, জীবাণুমুক্ত এবং ঝরঝরে শুকনো পোল্ট্রি লিটার।",
+    packInfo: "৪০ কেজি বস্তা",
+    image:
+      "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=700&auto=format&fit=crop",
+    featured: true,
+  },
+  {
+    id: "vermicompost-organic",
+    categoryId: "poultry-other",
+    name: "মানারা জৈব সার (ভার্মি কম্পোস্ট)",
+    description:
+      "সবজি বাগান, ঘাসের জমি ও ছাদবাগানের জন্য শতভাগ প্রাকৃতিক কেঁচো সার—মাটির স্বাস্থ্য রক্ষা করে।",
+    packInfo: "১০ কেজি / ২৫ কেজি প্যাক",
+    image:
+      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&auto=format&fit=crop",
+  },
+];
