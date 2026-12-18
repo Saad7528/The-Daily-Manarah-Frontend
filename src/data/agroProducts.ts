@@ -113,3 +113,43 @@ export const agroProducts: AgroProduct[] = [
     packInfo: "২৫ কেজি বস্তা",
     image:
       "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=700&auto=format&fit=crop",
+  },
+  {
+    id: "mineral-vitamin-mix",
+    categoryId: "cattle-feed",
+    name: "ক্যালসিয়াম ও মিনারেল প্রিমিক্স সাপ্লিমেন্ট",
+    description:
+      "গবাদিপশুর হাড়ের গঠন, রুচি বৃদ্ধি এবং রোগ প্রতিরোধ ক্ষমতা বাড়াতে প্রয়োজনীয় ভিটামিন-মিনারেল মিক্স।",
+    packInfo: "১ কেজি / ৫ কেজি জার",
+    image:
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?w=700&auto=format&fit=crop",
+  },
+
+  // 3. Grass Cuttings
+  {
+    id: "pakchong-1-cutting",
+    categoryId: "grass-cutting",
+    name: "থাই পাকচং-১ ঘাসের কাটিং",
+    description:
+      "উচ্চ প্রোটিনসমৃদ্ধ ও দ্রুত বর্ধনশীল থাই পাকচং-১ জাতের পরিপক্ব কাটিং, যা বছরে ৬-৭ বার কাটা যায়।",
+    packInfo: "৫০০ পিস / ১,০০০ পিস বান্ডিল",
+    image:
+      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&auto=format&fit=crop",
+    featured: true,
+  },
+  {
+    id: "zara-1-cutting",
+    categoryId: "grass-cutting",
+    name: "জারা-১ হাইব্রিড ঘাসের কাটিং",
+    description:
+      "নরম কাণ্ড ও মিষ্টি স্বাদযুক্ত জারা-১ ঘাসের কাটিং—ছাগল, ভেড়া ও গরুর জন্য অত্যন্ত উপযোগী।",
+    packInfo: "৫০০ পিস / ১,০০০ পিস বান্ডিল",
+    image:
+      "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=700&auto=format&fit=crop",
+  },
+  {
+    id: "red-napier-cutting",
+    categoryId: "grass-cutting",
+    name: "রেড নেপিয়ার (লাল ঘাস) কাটিং",
+    description:
+      "পুষ্টিগুণ ও খনিজ সমৃদ্ধ উচ্চফলনশীল রেড নেপিয়ার ঘাসের সতেজ কাটিং, যেকোনো উঁচু জমিতে সহজেই চাষযোগ্য।",
