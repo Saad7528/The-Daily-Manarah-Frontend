@@ -43,3 +43,33 @@ export function getAgroGeneralWhatsAppUrl(customMessage?: string): string {
 
 export const agroCategories: AgroCategory[] = [
   {
+    id: "silage",
+    title: "সাইলেজ",
+    subtitle: "উন্নত মানের ভুট্টা ও নেপিয়ার ঘাসের সংরক্ষিত পুষ্টিকর সাইলেজ",
+    badge: "Silage",
+  },
+  {
+    id: "cattle-feed",
+    title: "ক্যাটল ফিড ও সাপ্লিমেন্ট",
+    subtitle: "গরুর দুধ ও মাংস বৃদ্ধির জন্য সুষম দানাদার খাদ্য এবং খনিজ সাপ্লিমেন্ট",
+    badge: "Cattle Feed",
+  },
+  {
+    id: "grass-cutting",
+    title: "ঘাসের কাটিং",
+    subtitle: "উচ্চফলনশীল ও দ্রুত বর্ধনশীল হাইব্রিড ঘাসের সতেজ কাটিং",
+    badge: "Grass Cutting",
+  },
+  {
+    id: "poultry-other",
+    title: "পোল্ট্রি লিটার ও অন্যান্য",
+    subtitle: "খামারের স্বাস্থ্যসম্মত ব্যবস্থাপনায় লিটার, জৈব সার ও প্রয়োজনীয় কৃষি উপকরণ",
+    badge: "Poultry & Others",
+  },
+];
+
+export const agroProducts: AgroProduct[] = [
+  // 1. Silage
+  {
+    id: "corn-silage-50",
+    categoryId: "silage",
