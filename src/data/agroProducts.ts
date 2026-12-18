@@ -73,3 +73,43 @@ export const agroProducts: AgroProduct[] = [
   {
     id: "corn-silage-50",
     categoryId: "silage",
+    name: "প্রিমিয়াম ভুট্টা সাইলেজ (Corn Silage)",
+    description:
+      "দুধাল গাভী ও মোটাতাজাকরণ গরুর জন্য শতভাগ দানাদার ভুট্টা গাছ থেকে প্রস্তুত এয়ারটাইট প্যাক সাইলেজ।",
+    packInfo: "৫০ কেজি এয়ারটাইট বস্তা",
+    image:
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&auto=format&fit=crop",
+    featured: true,
+  },
+  {
+    id: "napier-silage-40",
+    categoryId: "silage",
+    name: "হাই-প্রোটিন নেপিয়ার ঘাস সাইলেজ",
+    description:
+      "সারা বছর সবুজ ঘাসের ঘাটতি মেটাতে বৈজ্ঞানিক উপায়ে প্রক্রিয়াজাত সুগন্ধি ও হজমযোগ্য নেপিয়ার সাইলেজ।",
+    packInfo: "৪০ কেজি সিলড প্যাক",
+    image:
+      "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700&auto=format&fit=crop",
+  },
+
+  // 2. Cattle Feed & Supplements
+  {
+    id: "dairy-pro-feed",
+    categoryId: "cattle-feed",
+    name: "মানারা ডেইরি গোল্ড ক্যাটল ফিড",
+    description:
+      "ভুট্টা ভাঙা, গমের ভুসি, খৈল ও সুষম প্রোটিন সমৃদ্ধ দানাদার ফিড—যা গাভীর দুধ উৎপাদন ও স্বাস্থ্য উন্নত করে।",
+    packInfo: "২৫ কেজি / ৫০ কেজি বস্তা",
+    image:
+      "https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=700&auto=format&fit=crop",
+    featured: true,
+  },
+  {
+    id: "beef-fattening-feed",
+    categoryId: "cattle-feed",
+    name: "বিফ ফ্যাটেনিং স্পেশাল ফিড",
+    description:
+      "হরমোন ও ক্ষতিকর কেমিক্যালমুক্ত প্রাকৃতিক উপাদানে তৈরি গরু মোটাতাজাকরণের সুষম দানাদার খাদ্য।",
+    packInfo: "২৫ কেজি বস্তা",
+    image:
+      "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=700&auto=format&fit=crop",
