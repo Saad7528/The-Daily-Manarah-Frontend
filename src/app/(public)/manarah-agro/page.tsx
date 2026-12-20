@@ -86,3 +86,40 @@ export default function ManarahAgroPage() {
                 দেশের যেকোনো প্রান্তের খামারের জন্য কুরিয়ার ও ট্রান্সপোর্ট ডেলিভারি সুবিধা।
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-color)] pb-4">
+          <button
+            onClick={() => setActiveCategory("all")}
+            className={`px-4 py-2 rounded-md text-xs font-bold transition ${
+              activeCategory === "all"
+                ? "bg-[#0e3e4d] text-amber-300 dark:bg-amber-500 dark:text-slate-950 shadow-xs"
+                : "bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-color)] hover:border-amber-500"
+            }`}
+          >
+            সকল পণ্য ({agroProducts.length})
+          </button>
+          {agroCategories.map((cat) => {
+            const count = agroProducts.filter((p) => p.categoryId === cat.id).length;
+            const isActive = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-4 py-2 rounded-md text-xs font-bold transition ${
+                  isActive
+                    ? "bg-[#0e3e4d] text-amber-300 dark:bg-amber-500 dark:text-slate-950 shadow-xs"
+                    : "bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-color)] hover:border-amber-500"
+                }`}
+              >
+                {cat.title} ({count})
+              </button>
+            );
+          })}
+        </div>
+
