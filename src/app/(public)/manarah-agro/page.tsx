@@ -38,3 +38,51 @@ export default function ManarahAgroPage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold text-amber-300">
               <Sprout size={14} />
               <span>মানারা এগ্রো — খামার ও কৃষি সহায়তা</span>
+            </span>
+            <h1 className="font-serif text-3xl md:text-5xl font-black text-white leading-tight">
+              মানসম্মত <span className="text-amber-400">গো-খাদ্য ও কৃষি উপকরণ</span> সরাসরি খামারে
+            </h1>
+            <p className="text-slate-200 text-sm md:text-base leading-relaxed">
+              সাইলেজ, সুষম ক্যাটল ফিড, উচ্চফলনশীল ঘাসের কাটিং এবং শোধিত পোল্ট্রি লিটার—সবই এখন সরাসরি হোয়াটসঅ্যাপে অর্ডার করুন। কোনো ঝামেলাপূর্ণ চেকআউট নেই; এক ক্লিকে আমাদের সাথে কথা বলে নিশ্চিত করুন আপনার অর্ডার।
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={getAgroGeneralWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-bold px-5 py-2.5 rounded-md text-xs md:text-sm transition shadow-md"
+              >
+                <MessageCircle size={16} />
+                <span>হোয়াটসঅ্যাপে সরাসরি কথা বলুন ({AGRO_WHATSAPP_DISPLAY})</span>
+              </a>
+              <a
+                href={`tel:${AGRO_WHATSAPP_DISPLAY}`}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-4 py-2.5 rounded-md text-xs md:text-sm transition"
+              >
+                <Phone size={15} />
+                <span>কল করুন</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Trust Highlights */}
+          <div className="grid grid-cols-2 gap-3 w-full md:w-auto md:min-w-[290px]">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg p-3.5 space-y-1">
+              <ShieldCheck size={18} className="text-amber-400" />
+              <p className="text-xs font-bold text-white">১০০% মাননিয়ন্ত্রিত</p>
+              <p className="text-[11px] text-slate-300">ক্ষতিকর কেমিক্যালমুক্ত খামার পণ্য</p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg p-3.5 space-y-1">
+              <MessageCircle size={18} className="text-[#25D366]" />
+              <p className="text-xs font-bold text-white">সরাসরি হোয়াটসঅ্যাপ</p>
+              <p className="text-[11px] text-slate-300">কার্ট ছাড়াই দ্রুত অর্ডার ও পরামর্শ</p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg p-3.5 space-y-1 col-span-2">
+              <div className="flex items-center gap-1.5 text-amber-300 text-xs font-bold">
+                <CheckCircle2 size={14} />
+                <span>খুচরা ও পাইকারি সরবরাহ সুবিধা</span>
+              </div>
+              <p className="text-[11px] text-slate-300">
+                দেশের যেকোনো প্রান্তের খামারের জন্য কুরিয়ার ও ট্রান্সপোর্ট ডেলিভারি সুবিধা।
+              </p>
+            </div>
