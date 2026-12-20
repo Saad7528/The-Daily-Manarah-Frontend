@@ -203,3 +203,44 @@ export default function ManarahAgroPage() {
                     );
                   })}
                 </div>
+              </section>
+            );
+          })}
+        </div>
+
+        {/* Bottom Direct Order Info Card */}
+        <section className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <h3 className="font-serif font-black text-lg md:text-xl text-[var(--text-primary)]">
+              বড় খামারের জন্য পাইকারি অর্ডার বা পরামর্শ প্রয়োজন?
+            </h3>
+            <p className="text-xs md:text-sm text-[var(--text-secondary)] leading-relaxed">
+              আপনার খামারের গরুর সংখ্যা ও চাহিদা অনুযায়ী সাইলেজ বা ফিড নির্ধারণে আমাদের টিমের সাথে সরাসরি হোয়াটসঅ্যাপে কথা বলুন।
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[var(--text-secondary)] font-medium">
+              <span className="flex items-center gap-1.5">
+                <MapPin size={14} className="text-emerald-600" />
+                গড়েয়া রোড, ঠাকুরগাঁও, বাংলাদেশ
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Phone size={14} className="text-emerald-600" />
+                হোয়াটসঅ্যাপ ও হেল্পলাইন: {AGRO_WHATSAPP_DISPLAY}
+              </span>
+            </div>
+          </div>
+          <a
+            href={getAgroGeneralWhatsAppUrl(
+              "আসসালামু আলাইকুম, আমি আমার খামারের জন্য পাইকারি অর্ডার ও পরামর্শ সম্পর্কে জানতে চাচ্ছি।"
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center gap-2 bg-[#0e3e4d] hover:bg-[#092b36] text-amber-300 font-bold px-6 py-3 rounded-md text-xs md:text-sm transition shadow-sm"
+          >
+            <MessageCircle size={16} />
+            <span>হোয়াটসঅ্যাপে মেসেজ দিন</span>
+          </a>
+        </section>
+      </div>
+    </div>
+  );
+}
