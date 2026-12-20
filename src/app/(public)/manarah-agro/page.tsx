@@ -170,3 +170,36 @@ export default function ManarahAgroPage() {
                           />
                           <span className="absolute top-3 left-3 bg-[#0e3e4d]/90 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded backdrop-blur-xs">
                             {category.title}
+                          </span>
+                        </div>
+
+                        {/* Product Details */}
+                        <div className="p-5 flex flex-col gap-3 flex-grow justify-between">
+                          <div className="space-y-2">
+                            <h3 className="font-serif font-black text-base text-[var(--text-primary)] group-hover:text-[var(--accent-color)] transition-colors leading-snug">
+                              {product.name}
+                            </h3>
+                            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                              {product.description}
+                            </p>
+                          </div>
+
+                          <div className="space-y-3 pt-2 border-t border-[var(--border-color)]">
+                            {/* Pack / Weight Info */}
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-input)] px-3 py-1.5 rounded-md">
+                              <Package size={14} className="text-amber-500 shrink-0" />
+                              <span>প্যাক/ওজন: {product.packInfo}</span>
+                            </div>
+
+                            {/* WhatsApp Order CTA */}
+                            <div className="w-full flex items-center justify-center gap-2 bg-[#16a34a] group-hover:bg-[#15803d] text-white font-bold py-2.5 px-4 rounded-md text-xs transition shadow-xs">
+                              <MessageCircle size={15} />
+                              <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
+                              <ExternalLink size={12} className="opacity-80" />
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
