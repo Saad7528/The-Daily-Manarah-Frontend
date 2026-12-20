@@ -123,3 +123,50 @@ export default function ManarahAgroPage() {
           })}
         </div>
 
+        {/* Categorized Sections */}
+        <div className="space-y-12">
+          {visibleCategories.map((category) => {
+            const items = agroProducts.filter((p) => p.categoryId === category.id);
+            return (
+              <section key={category.id} id={category.id} className="space-y-5 scroll-mt-24">
+                {/* Section Header */}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b-2 border-amber-500 pb-2.5">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="font-serif font-black text-xl md:text-2xl text-[var(--text-primary)]">
+                        {category.title}
+                      </h2>
+                      <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded">
+                        {category.badge}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)] mt-1">
+                      {category.subtitle}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                    মোট {items.length.toLocaleString("bn-BD")}টি পণ্য
+                  </span>
+                </div>
+
+                {/* Responsive Product Grid: 1-col on small mobile, 2-col on sm, 3-col on lg */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((product) => {
+                    const orderUrl = getAgroOrderUrl(product);
+                    return (
+                      <a
+                        key={product.id}
+                        href={orderUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex flex-col bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-600/60 transition-all duration-300"
+                      >
+                        {/* Product Image */}
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-input)] border-b border-[var(--border-color)]">
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <span className="absolute top-3 left-3 bg-[#0e3e4d]/90 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded backdrop-blur-xs">
+                            {category.title}
