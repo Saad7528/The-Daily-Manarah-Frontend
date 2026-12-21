@@ -43,3 +43,43 @@ export default function ManarahAcademyPage() {
             <a
               href="#admission"
               className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 rounded-md text-xs md:text-sm transition shadow-md"
+            >
+              <ClipboardList size={16} />
+              <span>ভর্তি তথ্য দেখুন</span>
+            </a>
+            <a
+              href="#notices"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-2.5 rounded-md text-xs md:text-sm transition"
+            >
+              <Bell size={15} />
+              <span>নোটিশ বোর্ড</span>
+            </a>
+            <a
+              href={getAcademyWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-bold px-5 py-2.5 rounded-md text-xs md:text-sm transition"
+            >
+              <MessageCircle size={15} />
+              <span>হোয়াটসঅ্যাপে যোগাযোগ</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        {/* 1. Residential & Non-Residential Branches */}
+        <section id="branches" className="space-y-6 scroll-mt-24">
+          <div className="border-b-2 border-amber-500 pb-2.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="font-serif font-black text-2xl text-[var(--text-primary)] flex items-center gap-2">
+                <BookOpen size={22} className="text-amber-500" />
+                <span>আবাসিক ও অনাবাসিক শাখা</span>
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
+                শিক্ষার্থীদের বয়স ও অভিভাবকদের সুবিধা অনুযায়ী দুটি পৃথক ও সুশৃঙ্খল ব্যবস্থাপনা
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
