@@ -198,3 +198,45 @@ export default function ManarahAcademyPage() {
         {/* 3. Notice Board */}
         <section id="notices" className="space-y-6 scroll-mt-24">
           <div className="border-b-2 border-amber-500 pb-2.5 flex items-center justify-between">
+            <div>
+              <h2 className="font-serif font-black text-2xl text-[var(--text-primary)] flex items-center gap-2">
+                <Bell size={22} className="text-amber-500" />
+                <span>নোটিশ বোর্ড</span>
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
+                একাডেমির সর্বশেষ ভর্তি, পরীক্ষা ও জরুরি বিজ্ঞপ্তিসমূহ
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            {academyNotices.map((notice) => (
+              <div
+                key={notice.id}
+                className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-5 shadow-xs hover:border-amber-500/60 transition flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded bg-[#0e3e4d]/10 dark:bg-amber-500/15 text-[#0e3e4d] dark:text-amber-300">
+                      {notice.category}
+                    </span>
+                    {notice.isNew && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400">
+                        নতুন
+                      </span>
+                    )}
+                    <span className="text-[11px] text-[var(--text-secondary)] flex items-center gap-1 font-medium">
+                      <Calendar size={12} />
+                      {notice.date}
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-black text-base text-[var(--text-primary)]">
+                    {notice.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {notice.summary}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
