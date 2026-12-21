@@ -148,3 +148,53 @@ export default function ManarahAcademyPage() {
         <section id="admission" className="space-y-6 scroll-mt-24">
           <div className="border-b-2 border-amber-500 pb-2.5">
             <h2 className="font-serif font-black text-2xl text-[var(--text-primary)] flex items-center gap-2">
+              <ClipboardList size={22} className="text-amber-500" />
+              <span>ভর্তি তথ্য ও প্রক্রিয়া</span>
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
+              সহজ ৩টি ধাপে আপনার সন্তানের ভর্তি কার্যক্রম সম্পন্ন করুন
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {admissionSteps.map((item) => (
+              <div
+                key={item.step}
+                className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-5 space-y-3 shadow-xs"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-amber-500 text-slate-950 font-serif font-black text-sm">
+                  {item.step}
+                </span>
+                <h3 className="font-serif font-bold text-base text-[var(--text-primary)]">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Required Docs & Scholarship Note */}
+          <div className="bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-lg p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h4 className="font-serif font-bold text-sm text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+                <HeartHandshake size={16} />
+                <span>এতিম ও মেধাবী শিক্ষার্থীদের জন্য বিশেষ শিক্ষাবৃত্তি</span>
+              </h4>
+              <p className="text-xs text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
+                মানারা ফাউন্ডেশনের তত্ত্বাবধানে অসচ্ছল, এতিম ও মেধাবী শিক্ষার্থীদের জন্য আংশিক ও পূর্ণ বৃত্তির ব্যবস্থা রয়েছে।
+              </p>
+            </div>
+            <Link
+              href="/donate"
+              className="shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-md text-xs transition"
+            >
+              এতিম তহবিলে সহায়তা করুন
+            </Link>
+          </div>
+        </section>
+
+        {/* 3. Notice Board */}
+        <section id="notices" className="space-y-6 scroll-mt-24">
+          <div className="border-b-2 border-amber-500 pb-2.5 flex items-center justify-between">
