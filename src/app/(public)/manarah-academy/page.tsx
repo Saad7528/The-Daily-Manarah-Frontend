@@ -83,3 +83,68 @@ export default function ManarahAcademyPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {academyBranches.map((branch) => {
+              const Icon = branch.type === "আবাসিক" ? Building2 : Home;
+              return (
+                <div
+                  key={branch.id}
+                  className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-6 shadow-xs flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-lg bg-[#0e3e4d]/10 dark:bg-amber-500/15 text-[#0e3e4d] dark:text-amber-400 flex items-center justify-center shrink-0">
+                          <Icon size={22} />
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                            {branch.type} বিভাগ
+                          </span>
+                          <h3 className="font-serif font-black text-lg text-[var(--text-primary)]">
+                            {branch.name}
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs md:text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {branch.tagline}
+                    </p>
+
+                    <ul className="space-y-2.5 pt-2 border-t border-[var(--border-color)]">
+                      {branch.features.map((feat, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-xs md:text-sm text-[var(--text-primary)]"
+                        >
+                          <CheckCircle2
+                            size={15}
+                            className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a
+                    href={getAcademyWhatsAppUrl(
+                      `আসসালামু আলাইকুম, আমি মানারা ইসলামিক একাডেমির "${branch.name}"-এ ভর্তি সম্পর্কে জানতে চাই।`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-[var(--bg-input)] hover:bg-[#0e3e4d] hover:text-amber-300 text-[var(--text-primary)] border border-[var(--border-color)] font-bold py-2.5 px-4 rounded-md text-xs transition"
+                  >
+                    <MessageCircle size={14} />
+                    <span>এই শাখায় ভর্তির তথ্য জানুন</span>
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 2. Admission Info */}
+        <section id="admission" className="space-y-6 scroll-mt-24">
+          <div className="border-b-2 border-amber-500 pb-2.5">
+            <h2 className="font-serif font-black text-2xl text-[var(--text-primary)] flex items-center gap-2">
