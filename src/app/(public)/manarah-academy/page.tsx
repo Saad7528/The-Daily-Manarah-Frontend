@@ -240,3 +240,36 @@ export default function ManarahAcademyPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* 4. Contact & Campus Info */}
+        <section className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-3">
+            <h3 className="font-serif font-black text-lg text-[var(--text-primary)]">
+              একাডেমি ক্যাম্পাস ও যোগাযোগ
+            </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-xs text-[var(--text-secondary)]">
+              <span className="flex items-center gap-1.5">
+                <MapPin size={15} className="text-emerald-600 shrink-0" />
+                গড়েয়া রোড (মানারা ইসলামিক একাডেমি), ঠাকুরগাঁও, বাংলাদেশ
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Phone size={15} className="text-emerald-600 shrink-0" />
+                হেল্পলাইন: {ACADEMY_PHONE_DISPLAY}
+              </span>
+            </div>
+          </div>
+          <a
+            href={getAcademyWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold px-5 py-2.5 rounded-md text-xs transition shadow-xs"
+          >
+            <MessageCircle size={15} />
+            <span>ভর্তির জন্য হোয়াটসঅ্যাপ করুন</span>
+          </a>
+        </section>
+      </div>
+    </div>
+  );
+}
