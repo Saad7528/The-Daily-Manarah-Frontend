@@ -567,6 +567,24 @@ export default function ManarahFoundationPage() {
             </div>
 
             <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 rounded">
+                  মাসিক / আজীবন ডোনার
+                </span>
+                <h3 className="font-serif font-bold text-base text-slate-900 dark:text-white">
+                  নিয়মিত দাতা সদস্য হোন
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  প্রতি মাসে নির্দিষ্ট পরিমাণ অনুদান দিয়ে এতিম প্রতিপালন, শিক্ষাবৃত্তি ও জরুরি মানবিক তহবিলে স্থায়ী সাদাকাহ জারিয়ায় অংশ নিন।
+                </p>
+              </div>
+              <a
+                href="/donate"
+                className="text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-md text-xs transition"
+              >
+                ডোনার হিসেবে অনুদান দিন
+              </a>
+            </div>
 
         {/* Contact Info and address */}
         <section className="bg-slate-100/70 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800 rounded-lg p-6 md:p-8 space-y-6">
