@@ -586,6 +586,21 @@ export default function ManarahFoundationPage() {
               </a>
             </div>
 
+            <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-700 dark:text-sky-400 px-2.5 py-0.5 rounded">
+                  স্বেচ্ছাসেবক নেটওয়ার্ক
+                </span>
+                <h3 className="font-serif font-bold text-base text-slate-900 dark:text-white">
+                  মাঠপর্যায়ে স্বেচ্ছাসেবক হোন
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  ত্রাণ বিতরণ, শীতবস্ত্র কর্মসূচি, বৃক্ষরোপণ ও সামাজিক সচেতনতা কার্যক্রমে সক্রিয় স্বেচ্ছাসেবক হিসেবে যুক্ত হোন।
+                </p>
+              </div>
+              <a
+                href="https://wa.me/8801717351674?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%AB%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A7%87%20%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A7%87%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%AC%E0%A6%95%20%E0%A6%B9%E0%A6%BF%E0%A6%B8%E0%A7%87%E0%A6%AC%E0%A7%87%20%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%20%E0%A6%B9%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+
         {/* Contact Info and address */}
         <section className="bg-slate-100/70 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800 rounded-lg p-6 md:p-8 space-y-6">
           <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-4">
