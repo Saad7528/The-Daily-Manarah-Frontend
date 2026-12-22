@@ -532,6 +532,24 @@ export default function ManarahFoundationPage() {
           </div>
         </section>
 
+        {/* Advisor & Donor Onboarding Section */}
+        <section id="join" className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-xs space-y-6 scroll-mt-24">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="font-serif text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">
+              উপদেষ্টা ও ডোনার হিসেবে যুক্ত হোন
+            </h2>
+            <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              মানারা ফাউন্ডেশনের দাওয়াহ, শিক্ষা ও মানবসেবামূলক কার্যক্রমকে বেগবান করতে আপনিও উপদেষ্টা, আজীবন সদস্য বা নিয়মিত দাতা হিসেবে যুক্ত হতে পারেন।
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2.5 py-0.5 rounded">
+                  উপদেষ্টা পরিষদ
+                </span>
+
         {/* Contact Info and address */}
         <section className="bg-slate-100/70 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800 rounded-lg p-6 md:p-8 space-y-6">
           <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-4">
