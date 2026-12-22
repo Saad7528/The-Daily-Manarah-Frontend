@@ -549,6 +549,24 @@ export default function ManarahFoundationPage() {
                 <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2.5 py-0.5 rounded">
                   উপদেষ্টা পরিষদ
                 </span>
+                <h3 className="font-serif font-bold text-base text-slate-900 dark:text-white">
+                  উপদেষ্টা হিসেবে যুক্ত হোন
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  আলেম-ওলামা, শিক্ষাবিদ ও সমাজের বিশিষ্ট ব্যক্তিবর্গ নীতিগত পরামর্শ ও দিকনির্দেশনার মাধ্যমে আমাদের কার্যক্রমকে সমৃদ্ধ করতে পারেন।
+                </p>
+              </div>
+              <a
+                href="https://wa.me/8801717351674?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%20%E0%A6%AB%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%89%E0%A6%AA%E0%A6%A6%E0%A7%87%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%BE%20%E0%A6%B9%E0%A6%BF%E0%A6%B8%E0%A7%87%E0%A6%AC%E0%A7%87%20%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%20%E0%A6%B9%E0%A6%A4%E0%A7%87%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%E0%A7%80%E0%A5%A4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center bg-[#0e3e4d] hover:bg-[#092b36] text-amber-300 font-bold py-2 px-4 rounded-md text-xs transition"
+              >
+                উপদেষ্টা হিসেবে যোগাযোগ করুন
+              </a>
+            </div>
+
+            <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between gap-4">
 
         {/* Contact Info and address */}
         <section className="bg-slate-100/70 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800 rounded-lg p-6 md:p-8 space-y-6">
