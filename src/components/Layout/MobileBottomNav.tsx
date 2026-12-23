@@ -56,3 +56,16 @@ export function MobileBottomNav() {
               href={item.href}
               className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors ${
                 isActive
+                  ? "text-[var(--accent-color)] bg-[var(--bg-input)]/60 border-t-2 border-[var(--accent-color)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <Icon size={18} strokeWidth={isActive ? 2.4 : 2} />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
