@@ -46,3 +46,58 @@ export function MobileThemeDock() {
             <Moon size={16} className="text-amber-400" />
           ) : (
             <Sun size={16} className="text-amber-500" />
+          )}
+        </button>
+      )}
+
+      {/* 2. SLIDE-OUT PANEL (Slides in from the right edge) */}
+      {isOpen && (
+        <div className="flex items-center gap-1.5 p-1.5 rounded-l-2xl bg-[var(--bg-card)]/95 backdrop-blur-md border-l border-y border-[var(--border-color)] shadow-2xl animate-in slide-in-from-right duration-200">
+          {/* Light Mode Button */}
+          <button
+            onClick={() => {
+              setTheme("light");
+              setIsOpen(false);
+            }}
+            title="লাইট মোড"
+            aria-label="Light Mode"
+            className={`p-2 rounded-xl transition-all ${
+              theme === "light"
+                ? "bg-amber-500 text-slate-950 shadow-md font-bold scale-105"
+                : "text-[var(--text-secondary)] hover:bg-[var(--bg-input)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <Sun size={16} />
+          </button>
+
+          {/* Dark Mode Button */}
+          <button
+            onClick={() => {
+              setTheme("dark");
+              setIsOpen(false);
+            }}
+            title="ডার্ক মোড"
+            aria-label="Dark Mode"
+            className={`p-2 rounded-xl transition-all ${
+              theme === "dark"
+                ? "bg-slate-900 text-amber-400 shadow-md font-bold scale-105"
+                : "text-[var(--text-secondary)] hover:bg-[var(--bg-input)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <Moon size={16} />
+          </button>
+
+          {/* Close Trigger */}
+          <button
+            onClick={() => setIsOpen(false)}
+            title="বন্ধ করুন"
+            aria-label="Close Selector"
+            className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+          >
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      )}
+    </aside>
+  );
+}
