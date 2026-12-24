@@ -453,7 +453,26 @@ export function Header() {
                   >
                     <Icon size={13} className={isActive ? "" : "text-[var(--accent-color)]"} />
                     <span>{pillar.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
 
+          {/* Desktop Right: Quick Search Input */}
+          <div className="hidden md:flex items-center">
+            {isSearchOpen ? (
+              <form onSubmit={handleKeywordSearch} className="flex items-center bg-[var(--bg-input)] border border-[var(--border-color)] rounded-md px-2.5 py-1 text-xs w-60 transition-all">
+                <input
+                  type="text"
+                  placeholder="খবরের শিরোনাম খুঁজুন..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  autoFocus
+                  className="bg-transparent outline-none w-full text-[var(--text-primary)] text-xs"
+                />
+                <button type="submit" className="text-slate-400 hover:text-[var(--accent-color)]">
+                  <Search size={14} />
                 </button>
                 <button type="button" onClick={() => setIsSearchOpen(false)} className="ml-1 text-slate-400 hover:text-red-500">
                   <X size={14} />
@@ -492,7 +511,19 @@ export function Header() {
                 href="/manarah-foundation"
                 className="shrink-0 px-3 py-1 text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-input)] rounded-md transition"
               >
-                মানারাহ ফাউন্ডেশন
+                ফাউন্ডেশন
+              </Link>
+              <Link
+                href="/manarah-academy"
+                className="shrink-0 px-3 py-1 text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-input)] rounded-md transition"
+              >
+                একাডেমি
+              </Link>
+              <Link
+                href="/manarah-agro"
+                className="shrink-0 px-3 py-1 text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-input)] rounded-md transition"
+              >
+                এগ্রো
               </Link>
             </div>
 
@@ -575,29 +606,33 @@ export function Header() {
                 {cat.name}
               </Link>
             ))}
-            <Link
-              href="/manarah-foundation"
-              onClick={() => setIsMenuOpen(false)}
-              className="px-3 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-input)] rounded-md transition"
-            >
-              মানারাহ ফাউন্ডেশন
-            </Link>
-            <Link
-              href="/donate"
-              onClick={() => setIsMenuOpen(false)}
-              className="px-3 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 rounded-md transition flex items-center gap-1.5"
-            >
-              <Heart size={14} />
-              <span>মানারাহ ফাউন্ডেশনে অনুদান দিন</span>
-            </Link>
-            <Link
-              href="/e-paper"
-              onClick={() => setIsMenuOpen(false)}
-              className="px-3 py-2 text-sm font-bold text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/20 rounded-md transition flex items-center gap-1.5"
-            >
-              <Award size={14} />
-              ই-পেপার সংস্করণ
-            </Link>
+            <div className="pt-2 mt-1 border-t border-[var(--border-color)] flex flex-col gap-1.5">
+              <span className="px-3 text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                আমাদের প্রতিষ্ঠানসমূহ
+              </span>
+              {corePillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <Link
+                    key={pillar.href}
+                    href={pillar.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="px-3 py-2 text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--bg-input)] rounded-md transition flex items-center gap-2"
+                  >
+                    <Icon size={15} className="text-[var(--accent-color)]" />
+                    <span>{pillar.name}</span>
+                  </Link>
+                );
+              })}
+              <Link
+                href="/donate"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-3 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 rounded-md transition flex items-center gap-2"
+              >
+                <Heart size={15} />
+                <span>ফাউন্ডেশনে অনুদান দিন</span>
+              </Link>
+            </div>
 
             {/* Mobile Theme Toggle */}
             <div className="flex items-center justify-between pt-2 border-t border-[var(--border-color)] mt-1">
