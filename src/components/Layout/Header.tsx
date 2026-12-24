@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useTheme } from "@/components/Providers/ThemeProvider";
 import { Logo } from "@/components/Branding/Logo";
 import {
@@ -15,10 +15,11 @@ import {
   CloudSun,
   TrendingUp,
   XCircle,
-  Award,
   Heart,
   Calendar,
-  ChevronDown
+  HeartHandshake,
+  GraduationCap,
+  Sprout
 } from "lucide-react";
 
 // Mock location data
@@ -39,16 +40,23 @@ const locations = {
 
 const categories = [
   { name: "জাতীয়", slug: "politics" },
-  { name: "ফ্যাক্ট-চেক ও গবেষণা", slug: "fact-check-research" },
+  { name: "ফ্যাক্ট-চেক", slug: "fact-check-research" },
   { name: "ইসলামিক জীবন", slug: "islamic-life" },
   { name: "মানবসেবা", slug: "humanity-society" },
   { name: "মতামত", slug: "opinion-editorial" },
   { name: "মাল্টিমিডিয়া", slug: "multimedia" }
 ];
 
+const corePillars = [
+  { name: "মানারা ফাউন্ডেশন", href: "/manarah-foundation", icon: HeartHandshake },
+  { name: "মানারা ইসলামিক একাডেমি", href: "/manarah-academy", icon: GraduationCap },
+  { name: "মানারা এগ্রো", href: "/manarah-agro", icon: Sprout }
+];
+
 export function Header() {
   const { theme, setTheme } = useTheme();
   const router = useRouter();
+  const pathname = usePathname() || "/";
 
   // Date states
   const [dates, setDates] = useState({ bn: "", en: "" });
@@ -58,6 +66,14 @@ export function Header() {
   const [selectedDivision, setSelectedDivision] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [selectedThana, setSelectedThana] = useState("");
+
+  // Date Search Popover states
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(() => {
+    const today = new Date();
+    return today.toISOString().split("T")[0]; // YYYY-MM-DD
+  });
+
 
   // Date Search Popover states
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
