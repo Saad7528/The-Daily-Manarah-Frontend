@@ -127,10 +127,16 @@ export function Footer() {
               <Link href="/category/multimedia" className="hover:text-emerald-400 transition">মাল্টিমিডিয়া</Link>
             </li>
             <li>
-              <Link href="/e-paper" className="hover:text-emerald-400 transition font-bold text-amber-500">ই-পেপার</Link>
+              <Link href="/manarah-foundation" className="hover:text-emerald-400 transition font-semibold text-amber-400">মানারা ফাউন্ডেশন</Link>
             </li>
             <li>
-              <Link href="/fact-check" className="hover:text-emerald-400 transition">ফ্যাক্ট-চেক</Link>
+              <Link href="/manarah-academy" className="hover:text-emerald-400 transition font-semibold text-amber-400">ইসলামিক একাডেমি</Link>
+            </li>
+            <li>
+              <Link href="/manarah-agro" className="hover:text-emerald-400 transition font-semibold text-amber-400">মানারা এগ্রো</Link>
+            </li>
+            <li>
+              <Link href="/archive" className="hover:text-emerald-400 transition">আর্কাইভ</Link>
             </li>
           </ul>
         </div>
