@@ -353,24 +353,28 @@ export function Header() {
             )}
           </div>
 
-
+          {/* Center: Brand Logo */}
+          <div className="order-1 md:order-2 flex justify-center">
+            <Link href="/" className="inline-block">
+              <Logo />
+            </Link>
           </div>
 
-          {/* Right: Action Badges (Donate & E-Paper) */}
+          {/* Right: Action Badges (Donate & Agro) */}
           <div className="hidden md:flex items-center gap-2.5 order-3">
             <Link
               href="/donate"
               className="flex items-center gap-1.5 bg-[#e6f4f0] dark:bg-[#0f2d36] text-[#0e3e4d] dark:text-white text-xs font-bold px-4 py-2 rounded-md border border-[#bcdad1] dark:border-[#1a4450] transition hover:bg-[#d6ece6]"
             >
               <Heart size={13} className="shrink-0 text-red-500 fill-red-500" />
-              <span>মানারাহ ফাউন্ডেশনে অনুদান দিন</span>
+              <span>ফাউন্ডেশনে অনুদান</span>
             </Link>
             <Link
-              href="/e-paper"
-              className="flex items-center gap-1.5 bg-[var(--bg-input)] hover:bg-[var(--border-color)] text-[var(--text-primary)] text-xs font-bold px-4 py-2 rounded-md border border-[var(--border-color)] transition"
+              href="/manarah-agro"
+              className="flex items-center gap-1.5 bg-[#0e3e4d] hover:bg-[#092b36] text-amber-300 text-xs font-bold px-4 py-2 rounded-md border border-amber-400/30 transition"
             >
-              <Award size={14} className="text-amber-500" />
-              <span>ই-পেপার সংস্করণ</span>
+              <Sprout size={14} className="text-amber-400" />
+              <span>মানারা এগ্রো</span>
             </Link>
           </div>
 
@@ -397,48 +401,59 @@ export function Header() {
       )}
 
       {/* ➔ 5. STICKY EDITORIAL NAVIGATION BAR */}
-      <nav className="w-full sticky top-0 z-45 bg-[var(--bg-card)]/95 backdrop-blur-md border-b border-[var(--border-color)] select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <nav className="w-full sticky top-0 z-40 bg-[var(--bg-card)]/95 backdrop-blur-md border-b border-[var(--border-color)] select-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
 
-          {/* Desktop Categories (Left-aligned & Flush with body grid) */}
-          <div className="hidden md:flex items-center gap-1 -ml-3">
+          {/* Desktop Categories + 3 Core Pillars */}
+          <div className="hidden md:flex items-center gap-0.5 -ml-2 overflow-x-auto scrollbar-none">
             <Link
               href="/"
-              className="px-3.5 py-3 text-sm font-bold text-[var(--accent-color)] hover:bg-[var(--bg-primary)] border-b-2 border-[var(--accent-color)]"
+              className={`px-3 py-3 text-xs lg:text-sm font-bold whitespace-nowrap transition ${
+                pathname === "/"
+                  ? "text-[var(--accent-color)] border-b-2 border-[var(--accent-color)]"
+                  : "text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-primary)]"
+              }`}
             >
               প্রচ্ছদ
             </Link>
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="px-3.5 py-3 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-primary)] transition"
-              >
-                {cat.name}
-              </Link>
-            ))}
-            <Link
-              href="/manarah-foundation"
-              className="px-3.5 py-3 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-primary)] transition"
-            >
-              মানারাহ ফাউন্ডেশন
-            </Link>
-          </div>
+            {categories.map((cat) => {
+              const isCatActive = pathname === `/category/${cat.slug}`;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className={`px-2.5 py-3 text-xs lg:text-sm font-semibold whitespace-nowrap transition ${
+                    isCatActive
+                      ? "text-[var(--accent-color)] border-b-2 border-[var(--accent-color)]"
+                      : "text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-primary)]"
+                  }`}
+                >
+                  {cat.name}
+                </Link>
+              );
+            })}
 
-          {/* Desktop Right: Quick Search Input */}
-          <div className="hidden md:flex items-center">
-            {isSearchOpen ? (
-              <form onSubmit={handleKeywordSearch} className="flex items-center bg-[var(--bg-input)] border border-[var(--border-color)] rounded-md px-2.5 py-1 text-xs w-60 transition-all">
-                <input
-                  type="text"
-                  placeholder="খবরের শিরোনাম খুঁজুন..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  autoFocus
-                  className="bg-transparent outline-none w-full text-[var(--text-primary)] text-xs"
-                />
-                <button type="submit" className="text-slate-400 hover:text-[var(--accent-color)]">
-                  <Search size={14} />
+            {/* Divider between News Categories and 3 Core Pillars */}
+            <span className="h-5 w-px bg-[var(--border-color)] mx-2 shrink-0" />
+
+            {/* 3 Core Pillars Buttons */}
+            <div className="flex items-center gap-1.5 py-1.5">
+              {corePillars.map((pillar) => {
+                const Icon = pillar.icon;
+                const isActive = pathname.startsWith(pillar.href);
+                return (
+                  <Link
+                    key={pillar.href}
+                    href={pillar.href}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap transition border ${
+                      isActive
+                        ? "bg-[#0e3e4d] text-amber-300 border-[#0e3e4d] dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500"
+                        : "bg-[var(--bg-input)] text-[var(--text-primary)] border-[var(--border-color)] hover:border-[var(--accent-color)] hover:text-[var(--accent-color)]"
+                    }`}
+                  >
+                    <Icon size={13} className={isActive ? "" : "text-[var(--accent-color)]"} />
+                    <span>{pillar.name}</span>
+
                 </button>
                 <button type="button" onClick={() => setIsSearchOpen(false)} className="ml-1 text-slate-400 hover:text-red-500">
                   <X size={14} />
