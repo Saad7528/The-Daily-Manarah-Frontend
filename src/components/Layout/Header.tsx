@@ -74,14 +74,6 @@ export function Header() {
     return today.toISOString().split("T")[0]; // YYYY-MM-DD
   });
 
-
-  // Date Search Popover states
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(() => {
-    const today = new Date();
-    return today.toISOString().split("T")[0]; // YYYY-MM-DD
-  });
-
   // Quick Keyword Search Bar state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -91,9 +83,13 @@ export function Header() {
   const [breakingNewsOn, setBreakingNewsOn] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Mobile Floating Theme Dock state
+  const [isThemeDockOpen, setIsThemeDockOpen] = useState(false);
+
   // Click outside listener for popovers
   const locationRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
+  const themeDockRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -102,6 +98,9 @@ export function Header() {
       }
       if (calendarRef.current && !calendarRef.current.contains(event.target as Node)) {
         setIsCalendarOpen(false);
+      }
+      if (themeDockRef.current && !themeDockRef.current.contains(event.target as Node)) {
+        setIsThemeDockOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -174,14 +173,14 @@ export function Header() {
     <header className="w-full flex flex-col border-b border-[var(--border-color)] bg-[var(--bg-card)] transition-colors duration-300 relative">
 
       {/* ➔ 1. TOP BAR (Dates, Weather, Live Marquee Ticker & Theme Toggle) */}
-      <div className="w-full bg-[var(--bg-input)]/80 border-b border-[var(--border-color)] text-xs py-2 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="w-full bg-[var(--bg-input)]/80 border-b border-[var(--border-color)] text-xs py-1.5 md:py-2 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           
           {/* Dates & Weather */}
-          <div className="flex flex-wrap items-center gap-3 text-[var(--text-secondary)] text-[11px] font-medium">
-            <span className="font-semibold text-[var(--text-primary)]">{dates.bn}</span>
-            <span className="hidden md:inline text-[var(--border-color)]">|</span>
-            <span>{dates.en}</span>
+          <div className="flex items-center gap-2 md:gap-3 text-[var(--text-secondary)] text-[11px] font-medium overflow-hidden">
+            <span className="font-semibold text-[var(--text-primary)] truncate">{dates.bn}</span>
+            <span className="text-[var(--border-color)]">|</span>
+            <span className="truncate">{dates.en}</span>
             <span className="hidden md:inline text-[var(--border-color)]">|</span>
             <div className="hidden md:flex items-center gap-1 text-[var(--accent-color)] font-medium">
               <CloudSun size={14} />
@@ -189,11 +188,11 @@ export function Header() {
             </div>
           </div>
 
-          {/* Right Utility: Live Scrolling Ticker + Theme Toggle */}
-          <div className="flex items-center gap-3 justify-between md:justify-end">
+          {/* Right Utility: Live Scrolling Ticker + Desktop Theme Toggle */}
+          <div className="hidden md:flex items-center gap-3 justify-end">
             
             {/* Scrolling Live Ticker */}
-            <div className="hidden md:flex items-center gap-2 overflow-hidden w-64 bg-[var(--bg-card)] px-2.5 py-1 rounded-md border border-[var(--border-color)]">
+            <div className="flex items-center gap-2 overflow-hidden w-64 bg-[var(--bg-card)] px-2.5 py-1 rounded-md border border-[var(--border-color)]">
               <span className="shrink-0 flex items-center gap-1 font-bold text-[10px] text-red-600 uppercase">
                 <TrendingUp size={12} className="animate-pulse" />
                 টিকার:
@@ -208,7 +207,7 @@ export function Header() {
               </div>
             </div>
 
-            {/* Clean Theme Switcher */}
+            {/* Clean Desktop Theme Switcher */}
             <div className="flex items-center bg-[var(--bg-card)] border border-[var(--border-color)] rounded-md p-0.5">
               <button
                 onClick={() => setTheme("light")}
@@ -354,11 +353,7 @@ export function Header() {
             )}
           </div>
 
-          {/* Center: Brand Logo */}
-          <div className="order-1 md:order-2 flex justify-center">
-            <Link href="/" className="inline-block">
-              <Logo />
-            </Link>
+
           </div>
 
           {/* Right: Action Badges (Donate & E-Paper) */}
