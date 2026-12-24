@@ -219,12 +219,12 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar: Copyright & Terms */}
-      <div className="w-full bg-slate-950 dark:bg-black/90 sepia:bg-[#dfceab] border-t border-slate-800 sepia:border-[#dfceab]/60 py-4 px-4 transition-colors duration-300">
+      <div className="w-full bg-slate-950 dark:bg-black/90 sepia:bg-[#dfceab] border-t border-slate-800 sepia:border-[#dfceab]/60 pt-4 pb-20 md:pb-4 px-4 transition-colors duration-300">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 dark:text-zinc-600 sepia:text-[#705e4c]">
           <span>
             কপিরাইট © {new Date().getFullYear()} ডেইলি মানারাহ নিউজ পোর্টাল। সর্বস্বত্ব সংরক্ষিত।
           </span>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/about-us" className="hover:underline">আমাদের সম্পর্কে</Link>
             <span>•</span>
             <Link href="/privacy-policy" className="hover:underline">গোপনীয়তা নীতি</Link>
@@ -234,8 +234,6 @@ export function Footer() {
             <Link href="/fact-checking-policy" className="hover:underline">ফ্যাক্ট-চেকিং নীতি</Link>
             <span>•</span>
             <Link href="/correction-policy" className="hover:underline">সংশোধন নীতি</Link>
-            <span>•</span>
-            <Link href="/editorial-team" className="hover:underline">সম্পাদকীয় প্যানেল</Link>
           </div>
         </div>
       </div>
