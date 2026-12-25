@@ -193,3 +193,93 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
           </div>
 
           <HeroGrid posts={posts} />
+
+          {/* National & Politics Priority Row */}
+          {politicsPosts.length > 0 && (
+            <section className="flex flex-col gap-4 pt-2">
+              <div className="flex items-center justify-between border-b-2 border-amber-500 pb-2">
+                <h3 className="font-serif font-black text-base md:text-lg text-[var(--text-primary)] tracking-wide">
+                  জাতীয় ও রাজনীতি
+                </h3>
+                <Link
+                  href="/category/politics"
+                  className="text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-color)] transition-colors"
+                >
+                  সব খবর →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div className="md:col-span-7 flex flex-col gap-3 group">
+                  <Link
+                    href={`/article/${politicsPosts[0].slug}`}
+                    className="relative block overflow-hidden rounded-lg aspect-[16/10] border border-[var(--border-color)] bg-[var(--bg-card)]"
+                  >
+                    <img
+                      src={politicsPosts[0].coverImage}
+                      alt={politicsPosts[0].title}
+                      className="w-full h-full object-cover transition duration-500 group-hover:scale-102"
+                    />
+                  </Link>
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-[10px] font-bold text-[var(--text-secondary)]">
+                      {new Date(politicsPosts[0].createdAt).toLocaleDateString("bn-BD", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </span>
+                    <Link href={`/article/${politicsPosts[0].slug}`}>
+                      <h4 className="font-serif font-black text-sm md:text-base text-[var(--text-primary)] hover:text-[var(--accent-color)] transition-colors leading-snug">
+                        {politicsPosts[0].title}
+                      </h4>
+                    </Link>
+                    {politicsPosts[0].summary && (
+                      <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                        {politicsPosts[0].summary}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div className="md:col-span-5 flex flex-col gap-4">
+                  {politicsPosts.slice(1, 4).map((post) => (
+                    <div
+                      key={post.id}
+                      className="flex gap-3 justify-between items-start pb-3 border-b border-[var(--border-color)] last:border-0 last:pb-0 group"
+                    >
+                      <div className="flex flex-col gap-1 w-2/3">
+                        <span className="text-[9px] font-bold text-[var(--text-secondary)]">
+                          {new Date(post.createdAt).toLocaleDateString("bn-BD", {
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric",
+                          })}
+                        </span>
+                        <Link href={`/article/${post.slug}`}>
+                          <h5 className="font-serif font-black text-xs text-[var(--text-primary)] hover:text-[var(--accent-color)] transition-colors leading-snug line-clamp-2">
+                            {post.title}
+                          </h5>
+                        </Link>
+                      </div>
+                      <Link
+                        href={`/article/${post.slug}`}
+                        className="relative block overflow-hidden rounded-md w-16 h-16 shrink-0 border border-[var(--border-color)]"
+                      >
+                        <img
+                          src={post.coverImage}
+                          alt={post.title}
+                          className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Clean Sidebar Column (lg:col-span-4) */}
+        <aside className="lg:col-span-4 flex flex-col gap-6">
+          {/* Real Trending & Opinion Widget */}
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-5 shadow-xs flex flex-col gap-4">
+            <div className="flex bg-[var(--bg-input)] p-1 rounded-md gap-1">
