@@ -393,3 +393,63 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-800/50 via-[#0e3e4d] to-[#071e26]" />
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-3">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
+              <HeartHandshake size={13} />
+              <span>মানারা ফাউন্ডেশন • নিবন্ধন নং: ৩৩০৯/২০২৫</span>
+            </span>
+            <h2 className="font-serif font-black text-xl md:text-2xl text-white leading-snug">
+              দাওয়াহ, শিক্ষা ও আর্তমানবতার সেবায় <span className="text-amber-400">মানারা ফাউন্ডেশন</span>
+            </h2>
+            <p className="text-xs md:text-sm text-slate-200 leading-relaxed">
+              এতিম প্রতিপালন, শীতবস্ত্র ও বন্যার্তদের ত্রাণ, বিশুদ্ধ পানির টিউবওয়েল স্থাপন এবং কর্মসংস্থান সৃষ্টির মাধ্যমে একটি কল্যাণমুখী সমাজ গঠনে আমরা কাজ করে যাচ্ছি। আপনিও উপদেষ্টা বা ডোনার হিসেবে যুক্ত হতে পারেন।
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="/manarah-foundation"
+                className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-md text-xs transition"
+              >
+                <span>ফাউন্ডেশনের কার্যক্রম দেখুন</span>
+                <ArrowRight size={14} />
+              </Link>
+              <Link
+                href="/donate"
+                className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-2.5 rounded-md text-xs transition"
+              >
+                <span>অনুদান দিন</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* 3 Compact Foundation Focus Highlights */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+            <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-md p-3.5">
+              <h4 className="font-serif font-bold text-xs text-amber-300">এতিম ও শিক্ষা তহবিল</h4>
+              <p className="text-[11px] text-slate-200 mt-0.5">
+                এতিম ও অসচ্ছল মেধাবী শিক্ষার্থীদের পড়াশোনা ও পূর্ণ অভিভাবকত্ব।
+              </p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-md p-3.5">
+              <h4 className="font-serif font-bold text-xs text-amber-300">ত্রাণ ও স্বাবলম্বীকরণ</h4>
+              <p className="text-[11px] text-slate-200 mt-0.5">
+                দুর্যোগে জরুরি সহায়তা ও সক্ষম প্রজেক্টের মাধ্যমে স্থায়ী কর্মসংস্থান।
+              </p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-md p-3.5">
+              <h4 className="font-serif font-bold text-xs text-amber-300">উপদেষ্টা ও ডোনার নেটওয়ার্ক</h4>
+              <p className="text-[11px] text-slate-200 mt-0.5">
+                ১০০% স্বচ্ছতা ও অডিটকৃত হিসাবের মাধ্যমে নিয়মিত সাদাকাহ জারিয়া।
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          3. MIDDLE BAND B: মানারা এগ্রো — ফিচার্ড কার্ড ব্যান্ড
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-6 md:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-emerald-600 pb-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <Sprout size={13} />
+              <span>মানারা এগ্রো — সরাসরি হোয়াটসঅ্যাপ অর্ডার</span>
