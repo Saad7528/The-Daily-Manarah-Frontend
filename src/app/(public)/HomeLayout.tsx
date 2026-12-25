@@ -113,3 +113,83 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
           if (data && data.length > 0) {
             setPosts(data);
           }
+        }
+      } catch (err) {
+        console.error("Failed to fetch homepage posts:", err);
+      }
+    };
+    fetchPosts();
+  }, []);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setSubscribed(false);
+
+    if (!email.trim()) return;
+    setLoading(true);
+
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_API_URL || "http://localhost:5000"}/api/subscriptions`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        }
+      );
+      if (res.ok) {
+        setSubscribed(true);
+        setEmail("");
+      } else {
+        const err = await res.json();
+        setErrorMsg(err.error || "সাবস্ক্রাইব করা সম্ভব হয়নি।");
+      }
+    } catch (err) {
+      console.error(err);
+      setErrorMsg("সার্ভার ত্রুটি ঘটেছে।");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Real category slices
+  const politicsPosts = getCategoryPosts("politics");
+  const factPosts = getCategoryPosts("fact-check-research");
+  const dawahPosts = getCategoryPosts("islamic-life");
+  const humanityPosts = getCategoryPosts("humanity-society");
+  const opinionPosts = getCategoryPosts("opinion-editorial");
+  const multimediaPosts = getCategoryPosts("multimedia");
+
+  // Real trending posts sorted by views
+  const trendingPosts = [...posts]
+    .sort((a, b) => (b.views || 0) - (a.views || 0))
+    .slice(0, 5);
+
+  const featuredAgro = agroProducts.filter((p) => p.featured).slice(0, 4);
+  const latestNotice = academyNotices[0];
+
+  return (
+    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-10 flex-grow">
+      {/* ══════════════════════════════════════════════════════════════
+          1. TOP NEWS SECTION: Hero Spotlight + National News + Sidebar
+      ══════════════════════════════════════════════════════════════ */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Main News Column (lg:col-span-8) */}
+        <div className="lg:col-span-8 flex flex-col gap-8">
+          <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
+            <div className="flex items-center gap-2">
+              <Award size={20} className="text-[var(--accent-color)]" />
+              <h2 className="font-serif font-black text-lg md:text-xl text-[var(--text-primary)]">
+                শীর্ষ সংবাদ ও জাতীয় প্রতিবেদন
+              </h2>
+            </div>
+            <Link
+              href="/category/politics"
+              className="text-xs font-bold text-[var(--accent-color)] hover:underline"
+            >
+              সকল জাতীয় খবর →
+            </Link>
+          </div>
+
+          <HeroGrid posts={posts} />
