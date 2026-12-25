@@ -283,3 +283,73 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
           {/* Real Trending & Opinion Widget */}
           <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-5 shadow-xs flex flex-col gap-4">
             <div className="flex bg-[var(--bg-input)] p-1 rounded-md gap-1">
+              <button
+                onClick={() => setActiveTab("trending")}
+                className={`w-1/2 py-2 text-xs font-bold rounded-md transition-all ${
+                  activeTab === "trending"
+                    ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
+                    : "text-[var(--text-secondary)] hover:opacity-90"
+                }`}
+              >
+                সর্বাধিক পঠিত
+              </button>
+              <button
+                onClick={() => setActiveTab("editors")}
+                className={`w-1/2 py-2 text-xs font-bold rounded-md transition-all ${
+                  activeTab === "editors"
+                    ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
+                    : "text-[var(--text-secondary)] hover:opacity-90"
+                }`}
+              >
+                মতামত ও কলাম
+              </button>
+            </div>
+
+            {activeTab === "trending" ? (
+              <div className="flex flex-col divide-y divide-[var(--border-color)]">
+                {trendingPosts.map((item, idx) => (
+                  <Link
+                    key={item.id}
+                    href={`/article/${item.slug}`}
+                    className="flex items-start gap-3 py-3 first:pt-0 last:pb-0 group"
+                  >
+                    <span className="shrink-0 flex items-center justify-center bg-[var(--bg-input)] text-[var(--accent-color)] font-serif font-black text-sm w-7 h-7 rounded-md">
+                      {(idx + 1).toLocaleString("bn-BD")}
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs font-bold group-hover:text-[var(--accent-color)] text-[var(--text-primary)] transition leading-snug line-clamp-2">
+                        {item.title}
+                      </span>
+                      <span className="text-[10px] text-[var(--text-secondary)] flex items-center gap-1 font-medium">
+                        <TrendingUp size={10} /> {(item.views || 0).toLocaleString("bn-BD")} বার পঠিত
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col divide-y divide-[var(--border-color)]">
+                {(opinionPosts.length > 0 ? opinionPosts : posts).slice(0, 4).map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/article/${item.slug}`}
+                    className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 group"
+                  >
+                    <span className="text-[10px] font-bold text-[var(--accent-color)]">
+                      {item.author?.name || "সম্পাদকীয় ডেস্ক"}
+                    </span>
+                    <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-color)] transition leading-snug line-clamp-2">
+                      {item.title}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Academy Admission & Notice Quick Card */}
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-5 shadow-xs flex flex-col gap-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-2.5">
+              <h3 className="font-serif font-black text-sm text-[var(--text-primary)] flex items-center gap-2">
+                <GraduationCap size={17} className="text-amber-500" />
+                <span>মানারা ইসলামিক একাডেমি</span>
