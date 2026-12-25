@@ -353,3 +353,43 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
               <h3 className="font-serif font-black text-sm text-[var(--text-primary)] flex items-center gap-2">
                 <GraduationCap size={17} className="text-amber-500" />
                 <span>মানারা ইসলামিক একাডেমি</span>
+              </h3>
+              <span className="text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded">
+                ভর্তি চলছে
+              </span>
+            </div>
+
+            {latestNotice && (
+              <div className="bg-[var(--bg-input)] rounded-md p-3 space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                  <Bell size={11} />
+                  <span>সাম্প্রতিক নোটিশ • {latestNotice.date}</span>
+                </div>
+                <p className="text-xs font-bold text-[var(--text-primary)] leading-snug">
+                  {latestNotice.title}
+                </p>
+              </div>
+            )}
+
+            <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+              আবাসিক ও অনাবাসিক শাখায় কুরআন-সুন্নাহ ও আধুনিক শিক্ষার সমন্বিত পাঠদান।
+            </p>
+
+            <Link
+              href="/manarah-academy"
+              className="w-full inline-flex items-center justify-center gap-1.5 bg-[#0e3e4d] hover:bg-[#092b36] text-amber-300 font-bold py-2.5 rounded-md text-xs transition"
+            >
+              <span>ভর্তি তথ্য ও নোটিশ বোর্ড</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+        </aside>
+      </div>
+
+      {/* ══════════════════════════════════════════════════════════════
+          2. MIDDLE BAND A: মানারা ফাউন্ডেশন আপডেট ব্লক
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden rounded-lg bg-[#0e3e4d] text-white border border-amber-500/25 p-6 md:p-8 shadow-sm">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-800/50 via-[#0e3e4d] to-[#071e26]" />
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-3">
