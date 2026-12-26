@@ -613,3 +613,53 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
             </h3>
             <Link
               href="/category/humanity-society"
+              className="text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-color)]"
+            >
+              সব →
+            </Link>
+          </div>
+          {(humanityPosts.length > 0 ? humanityPosts : multimediaPosts).length > 0 ? (
+            <div className="flex flex-col gap-3">
+              {(() => {
+                const list = humanityPosts.length > 0 ? humanityPosts : multimediaPosts;
+                return (
+                  <>
+                    <Link
+                      href={`/article/${list[0].slug}`}
+                      className="group flex flex-col gap-2"
+                    >
+                      <div className="overflow-hidden rounded-lg aspect-[16/10] border border-[var(--border-color)] bg-[var(--bg-card)]">
+                        <img
+                          src={list[0].coverImage}
+                          alt={list[0].title}
+                          className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <h4 className="font-serif font-black text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-color)] leading-snug line-clamp-2">
+                        {list[0].title}
+                      </h4>
+                    </Link>
+                    {list.slice(1, 3).map((post) => (
+                      <Link
+                        key={post.id}
+                        href={`/article/${post.slug}`}
+                        className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-color)] border-t border-[var(--border-color)] pt-2.5 leading-snug line-clamp-2"
+                      >
+                        • {post.title}
+                      </Link>
+                    ))}
+                  </>
+                );
+              })()}
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--text-secondary)]">কোনো সংবাদ পাওয়া যায়নি</p>
+          )}
+        </section>
+      </div>
+
+      {/* ══════════════════════════════════════════════════════════════
+          5. COMPACT NEWSLETTER & TELEGRAM STRIP
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        {/* Newsletter */}
