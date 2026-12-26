@@ -453,3 +453,63 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
             <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               <Sprout size={13} />
               <span>মানারা এগ্রো — সরাসরি হোয়াটসঅ্যাপ অর্ডার</span>
+            </span>
+            <h2 className="font-serif font-black text-xl md:text-2xl text-[var(--text-primary)] mt-0.5">
+              খামারের জন্য মানসম্মত সাইলেজ, ফিড ও ঘাসের কাটিং
+            </h2>
+          </div>
+          <Link
+            href="/manarah-agro"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0"
+          >
+            <span>সকল এগ্রো পণ্য দেখুন</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {featuredAgro.map((product) => (
+            <a
+              key={product.id}
+              href={getAgroOrderUrl(product)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-emerald-600/70 rounded-lg overflow-hidden transition-all hover:shadow-md"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-input)] border-b border-[var(--border-color)]">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4 flex flex-col justify-between gap-3 flex-grow">
+                <div className="space-y-1.5">
+                  <h3 className="font-serif font-black text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-color)] leading-snug line-clamp-2">
+                    {product.name}
+                  </h3>
+                  <p className="text-[11px] text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                    {product.description}
+                  </p>
+                </div>
+                <div className="space-y-2.5 pt-2 border-t border-[var(--border-color)]">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-primary)]">
+                    <Package size={13} className="text-amber-500 shrink-0" />
+                    <span className="truncate">{product.packInfo}</span>
+                  </div>
+                  <div className="w-full flex items-center justify-center gap-1.5 bg-[#16a34a] group-hover:bg-[#15803d] text-white font-bold py-2 px-3 rounded-md text-[11px] transition">
+                    <MessageCircle size={13} />
+                    <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          4. CURATED NEWS CATEGORIES (Compact & Non-Repetitive)
+      ══════════════════════════════════════════════════════════════ */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Column 1: ফ্যাক্ট-চেক ও গবেষণা */}
