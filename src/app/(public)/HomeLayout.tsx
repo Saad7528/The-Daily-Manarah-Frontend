@@ -513,3 +513,53 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
       ══════════════════════════════════════════════════════════════ */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Column 1: ফ্যাক্ট-চেক ও গবেষণা */}
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b-2 border-amber-500 pb-2">
+            <h3 className="font-serif font-black text-base text-[var(--text-primary)] flex items-center gap-1.5">
+              <ShieldCheck size={16} className="text-[var(--accent-color)]" />
+              <span>ফ্যাক্ট-চেক ও গবেষণা</span>
+            </h3>
+            <Link
+              href="/category/fact-check-research"
+              className="text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-color)]"
+            >
+              সব →
+            </Link>
+          </div>
+          {factPosts.length > 0 ? (
+            <div className="flex flex-col gap-3">
+              <Link
+                href={`/article/${factPosts[0].slug}`}
+                className="group flex flex-col gap-2"
+              >
+                <div className="overflow-hidden rounded-lg aspect-[16/10] border border-[var(--border-color)] bg-[var(--bg-card)]">
+                  <img
+                    src={factPosts[0].coverImage}
+                    alt={factPosts[0].title}
+                    className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <h4 className="font-serif font-black text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-color)] leading-snug line-clamp-2">
+                  {factPosts[0].title}
+                </h4>
+              </Link>
+              {factPosts.slice(1, 3).map((post) => (
+                <Link
+                  key={post.id}
+                  href={`/article/${post.slug}`}
+                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-color)] border-t border-[var(--border-color)] pt-2.5 leading-snug line-clamp-2"
+                >
+                  • {post.title}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--text-secondary)]">কোনো সংবাদ পাওয়া যায়নি</p>
+          )}
+        </section>
+
+        {/* Column 2: দাওয়াহ ও ইসলামিক জীবন */}
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b-2 border-emerald-600 pb-2">
+            <h3 className="font-serif font-black text-base text-[var(--text-primary)] flex items-center gap-1.5">
+              <BookOpen size={16} className="text-emerald-600" />
