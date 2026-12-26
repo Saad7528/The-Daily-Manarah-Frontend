@@ -663,3 +663,68 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
       ══════════════════════════════════════════════════════════════ */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Newsletter */}
+        <div className="lg:col-span-7 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 p-5 md:p-6 rounded-lg flex flex-col justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="font-serif font-black text-base md:text-lg flex items-center gap-2">
+              <Mail size={18} />
+              <span>ডেইলি মানারাহ্ নিউজলেটার</span>
+            </h3>
+            <p className="text-xs text-slate-900 font-medium">
+              গুরুত্বপূর্ণ জাতীয় সংবাদ ও ফ্যাক্ট-চেক আপডেট সরাসরি ইনবক্সে পান।
+            </p>
+          </div>
+
+          {subscribed ? (
+            <div className="bg-white text-emerald-800 font-bold p-3 rounded-md text-xs border border-emerald-300">
+              ✓ ধন্যবাদ! আপনার ইমেইলটি সফলভাবে নিউজলেটারে যুক্ত হয়েছে।
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubscribe}
+              className="flex gap-2 bg-white p-1.5 rounded-md border border-amber-300 w-full"
+            >
+              <input
+                type="email"
+                required
+                placeholder="আপনার ইমেইল অ্যাড্রেস..."
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="bg-transparent border-0 rounded px-2.5 py-1.5 text-xs w-full outline-none text-slate-900 placeholder:text-slate-500"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-1.5 rounded-md text-xs transition shrink-0"
+              >
+                {loading ? "..." : "সাবস্ক্রাইব"}
+              </button>
+            </form>
+          )}
+          {errorMsg && <p className="text-xs text-red-900 font-bold">{errorMsg}</p>}
+        </div>
+
+        {/* Telegram Channel */}
+        <div className="lg:col-span-5 bg-[var(--bg-card)] border border-[var(--border-color)] p-5 md:p-6 rounded-lg flex flex-col justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="font-serif font-black text-base md:text-lg flex items-center gap-2 text-sky-600 dark:text-amber-400">
+              <Send size={17} />
+              <span>টেলিগ্রাম চ্যানেল</span>
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              তাৎক্ষণিক ব্রেকিং নিউজ ও গুরুত্বপূর্ণ নোটিফিকেশন পেতে যুক্ত হোন।
+            </p>
+          </div>
+          <a
+            href="https://t.me/dailymanarah"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full bg-sky-600 hover:bg-sky-500 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-bold px-4 py-2.5 rounded-md text-xs flex items-center justify-center gap-2 transition"
+          >
+            <Send size={14} />
+            <span>চ্যানেলে যুক্ত হোন</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
