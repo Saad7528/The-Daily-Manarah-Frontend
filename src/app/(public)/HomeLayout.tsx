@@ -563,3 +563,53 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
           <div className="flex items-center justify-between border-b-2 border-emerald-600 pb-2">
             <h3 className="font-serif font-black text-base text-[var(--text-primary)] flex items-center gap-1.5">
               <BookOpen size={16} className="text-emerald-600" />
+              <span>ইসলামিক জীবন</span>
+            </h3>
+            <Link
+              href="/category/islamic-life"
+              className="text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-color)]"
+            >
+              সব →
+            </Link>
+          </div>
+          {dawahPosts.length > 0 ? (
+            <div className="flex flex-col gap-3">
+              <Link
+                href={`/article/${dawahPosts[0].slug}`}
+                className="group flex flex-col gap-2"
+              >
+                <div className="overflow-hidden rounded-lg aspect-[16/10] border border-[var(--border-color)] bg-[var(--bg-card)]">
+                  <img
+                    src={dawahPosts[0].coverImage}
+                    alt={dawahPosts[0].title}
+                    className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <h4 className="font-serif font-black text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-color)] leading-snug line-clamp-2">
+                  {dawahPosts[0].title}
+                </h4>
+              </Link>
+              {dawahPosts.slice(1, 3).map((post) => (
+                <Link
+                  key={post.id}
+                  href={`/article/${post.slug}`}
+                  className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-color)] border-t border-[var(--border-color)] pt-2.5 leading-snug line-clamp-2"
+                >
+                  • {post.title}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--text-secondary)]">কোনো সংবাদ পাওয়া যায়নি</p>
+          )}
+        </section>
+
+        {/* Column 3: মানবসেবা ও মাল্টিমিডিয়া */}
+        <section className="flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b-2 border-emerald-600 pb-2">
+            <h3 className="font-serif font-black text-base text-[var(--text-primary)] flex items-center gap-1.5">
+              <Camera size={16} className="text-emerald-600" />
+              <span>মানবসেবা ও সমাজ</span>
+            </h3>
+            <Link
+              href="/category/humanity-society"
