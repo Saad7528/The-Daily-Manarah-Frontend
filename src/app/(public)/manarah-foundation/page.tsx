@@ -26,7 +26,7 @@ import {
 export default function ManarahFoundationPage() {
   // Tabs for objectives
   const [activeObjectiveTab, setActiveObjectiveTab] = useState<"dawah" | "seba" | "shikkha">("dawah");
-  
+
   // Tabs for financial policy
   const [activeFinanceTab, setActiveFinanceTab] = useState<"income" | "expense" | "transparency" | "control">("income");
 
@@ -68,7 +68,7 @@ export default function ManarahFoundationPage() {
               <HeartHandshake className="w-4 h-4" />
               <span>মানারাহ ফাউন্ডেশনে অনুদান দিন</span>
             </a>
-            
+
             <a
               href="https://www.manarahfoundation.com"
               target="_blank"
@@ -84,7 +84,7 @@ export default function ManarahFoundationPage() {
       </div>
 
       <main className="max-w-6xl mx-auto px-4 md:px-8 py-12 space-y-16">
-        
+
         {/* Core Values Section */}
         <section className="space-y-8">
           <div className="text-center max-w-3xl mx-auto">
@@ -97,7 +97,7 @@ export default function ManarahFoundationPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
+
             {/* Card 1 */}
             <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 p-6 rounded-2xl shadow-xs transition duration-300 hover:shadow-md hover:-translate-y-1">
               <div className="w-12 h-12 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-4">
@@ -184,11 +184,10 @@ export default function ManarahFoundationPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveObjectiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${
-                    isActive
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${isActive
                       ? "bg-emerald-600 text-white shadow-md"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                  }`}
+                    }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{tab.label}</span>
@@ -397,11 +396,10 @@ export default function ManarahFoundationPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveFinanceTab(tab.id)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${
-                    isActive
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition ${isActive
                       ? "bg-emerald-600 text-white shadow-md"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                  }`}
+                    }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{tab.label}</span>
@@ -539,7 +537,7 @@ export default function ManarahFoundationPage() {
               উপদেষ্টা ও ডোনার হিসেবে যুক্ত হোন
             </h2>
             <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              মানারা ফাউন্ডেশনের দাওয়াহ, শিক্ষা ও মানবসেবামূলক কার্যক্রমকে বেগবান করতে আপনিও উপদেষ্টা, আজীবন সদস্য বা নিয়মিত দাতা হিসেবে যুক্ত হতে পারেন।
+              মানারাহ ফাউন্ডেশনের দাওয়াহ, শিক্ষা ও মানবসেবামূলক কার্যক্রমকে বেগবান করতে আপনিও উপদেষ্টা, আজীবন সদস্য বা নিয়মিত দাতা হিসেবে যুক্ত হতে পারেন।
             </p>
           </div>
 
@@ -616,7 +614,7 @@ export default function ManarahFoundationPage() {
             যোগাযোগের ঠিকানা
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
+
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" />
               <div>

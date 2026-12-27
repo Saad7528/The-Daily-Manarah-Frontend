@@ -122,9 +122,8 @@ export function AdminSidebar({ mobileOpen = false, setMobileOpen }: AdminSidebar
 
       {/* Sidebar Aside Container */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 flex flex-col bg-[var(--bg-card)] border-r border-[var(--border-color)] transition-all duration-300 shadow-xl lg:shadow-none ${
-          collapsed ? "lg:w-20" : "lg:w-64"
-        } ${mobileOpen ? "translate-x-0 w-72" : "-translate-x-full lg:translate-x-0"}`}
+        className={`fixed top-0 left-0 bottom-0 z-50 flex flex-col bg-[var(--bg-card)] border-r border-[var(--border-color)] transition-all duration-300 shadow-xl lg:shadow-none ${collapsed ? "lg:w-20" : "lg:w-64"
+          } ${mobileOpen ? "translate-x-0 w-72" : "-translate-x-full lg:translate-x-0"}`}
       >
         {/* Sidebar Header / Brand Identity */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--border-color)]">
@@ -191,23 +190,21 @@ export function AdminSidebar({ mobileOpen = false, setMobileOpen }: AdminSidebar
                 href={item.href}
                 onClick={() => handleLinkClick(item.href)}
                 title={collapsed ? item.label : undefined}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all group ${
-                  active
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all group ${active
                     ? "bg-[#0e3e4d] text-white font-bold shadow-md shadow-[#0e3e4d]/20 dark:bg-emerald-900/60 dark:text-emerald-100 border-l-4 border-amber-400"
                     : "text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/60 hover:text-[var(--text-primary)] font-medium"
-                } ${collapsed ? "justify-center" : ""}`}
+                  } ${collapsed ? "justify-center" : ""}`}
               >
                 <Icon size={18} className={`shrink-0 transition-transform ${active ? "text-amber-400" : "group-hover:scale-110"}`} />
-                
+
                 {!collapsed && (
                   <div className="flex items-center justify-between w-full min-w-0">
                     <span className="truncate">{item.label}</span>
                     {item.badge && (
-                      <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${
-                        active
+                      <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${active
                           ? "bg-amber-400/20 text-amber-300 border border-amber-400/30"
                           : "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
-                      }`}>
+                        }`}>
                         {item.badge}
                       </span>
                     )}
@@ -226,9 +223,8 @@ export function AdminSidebar({ mobileOpen = false, setMobileOpen }: AdminSidebar
             target="_blank"
             rel="noopener noreferrer"
             title={collapsed ? "লাইভ সাইট দেখুন" : undefined}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/60 hover:text-[var(--text-primary)] transition group ${
-              collapsed ? "justify-center" : ""
-            }`}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/60 hover:text-[var(--text-primary)] transition group ${collapsed ? "justify-center" : ""
+              }`}
           >
             <ExternalLink size={18} className="shrink-0 text-amber-500 group-hover:scale-110 transition-transform" />
             {!collapsed && (

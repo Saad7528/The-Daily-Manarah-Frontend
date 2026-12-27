@@ -30,14 +30,14 @@ export function getAgroOrderUrl(product: AgroProduct): string {
   if (product.catalogUrl && product.catalogUrl.trim().length > 0) {
     return product.catalogUrl.trim();
   }
-  const message = `আসসালামু আলাইকুম, আমি মানারা এগ্রো থেকে "${product.name}" (${product.packInfo}) অর্ডার করতে আগ্রহী। অনুগ্রহ করে দাম ও ডেলিভারি তথ্য জানাবেন।`;
+  const message = `আসসালামু আলাইকুম, আমি মানারাহ এগ্রো থেকে "${product.name}" (${product.packInfo}) অর্ডার করতে আগ্রহী। অনুগ্রহ করে দাম ও ডেলিভারি তথ্য জানাবেন।`;
   return `https://wa.me/${AGRO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export function getAgroGeneralWhatsAppUrl(customMessage?: string): string {
   const message =
     customMessage ||
-    "আসসালামু আলাইকুম, আমি মানারা এগ্রো-এর পণ্য ও অর্ডার প্রক্রিয়া সম্পর্কে জানতে চাচ্ছি।";
+    "আসসালামু আলাইকুম, আমি মানারাহ এগ্রো-এর পণ্য ও অর্ডার প্রক্রিয়া সম্পর্কে জানতে চাচ্ছি।";
   return `https://wa.me/${AGRO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
@@ -96,7 +96,7 @@ export const agroProducts: AgroProduct[] = [
   {
     id: "dairy-pro-feed",
     categoryId: "cattle-feed",
-    name: "মানারা ডেইরি গোল্ড ক্যাটল ফিড",
+    name: "মানারাহ ডেইরি গোল্ড ক্যাটল ফিড",
     description:
       "ভুট্টা ভাঙা, গমের ভুসি, খৈল ও সুষম প্রোটিন সমৃদ্ধ দানাদার ফিড—যা গাভীর দুধ উৎপাদন ও স্বাস্থ্য উন্নত করে।",
     packInfo: "২৫ কেজি / ৫০ কেজি বস্তা",
@@ -173,7 +173,7 @@ export const agroProducts: AgroProduct[] = [
   {
     id: "vermicompost-organic",
     categoryId: "poultry-other",
-    name: "মানারা জৈব সার (ভার্মি কম্পোস্ট)",
+    name: "মানারাহ জৈব সার (ভার্মি কম্পোস্ট)",
     description:
       "সবজি বাগান, ঘাসের জমি ও ছাদবাগানের জন্য শতভাগ প্রাকৃতিক কেঁচো সার—মাটির স্বাস্থ্য রক্ষা করে।",
     packInfo: "১০ কেজি / ২৫ কেজি প্যাক",

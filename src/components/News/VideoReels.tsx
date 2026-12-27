@@ -47,7 +47,7 @@ export function VideoReels() {
       if (playing[idx]) {
         video.pause();
       } else {
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       }
       const newPlaying = [...playing];
       newPlaying[idx] = !playing[idx];
@@ -69,7 +69,7 @@ export function VideoReels() {
       const nextVideo = videoRefs.current[index];
       if (nextVideo) {
         nextVideo.currentTime = 0;
-        nextVideo.play().catch(() => {});
+        nextVideo.play().catch(() => { });
       }
 
       // Update playing states

@@ -166,8 +166,8 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
     fontSizeLevel === "large"
       ? "text-base md:text-lg leading-loose"
       : fontSizeLevel === "xlarge"
-      ? "text-lg md:text-xl leading-loose"
-      : "text-sm md:text-base leading-relaxed";
+        ? "text-lg md:text-xl leading-loose"
+        : "text-sm md:text-base leading-relaxed";
 
   // Calculate estimated read time in Bengali
   const wordCount = post?.content ? post.content.replace(/<[^>]*>?/gm, "").split(/\s+/).length : 0;
@@ -190,12 +190,12 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
           </div>
         ) : post ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* ──────────────────────────────────────────────────────────
                 LEFT: MAIN ARTICLE CONTENT (lg:col-span-8)
             ────────────────────────────────────────────────────────── */}
             <div className="lg:col-span-8 flex flex-col gap-6">
-              
+
               {/* 1. Breadcrumbs */}
               <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)] flex-wrap">
                 <Link href="/" className="hover:text-[var(--accent-color)] transition">
@@ -228,7 +228,7 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
 
               {/* 4. Editorial Metadata Bar & Reader Toolbar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3.5 border-y border-[var(--border-color)] text-xs text-[var(--text-secondary)]">
-                
+
                 {/* Author Info & Date */}
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-[var(--bg-input)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-primary)] font-bold shrink-0">
@@ -262,33 +262,30 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
                   <div className="flex items-center bg-[var(--bg-input)] rounded-lg p-1 border border-[var(--border-color)] text-xs font-bold">
                     <button
                       onClick={() => setFontSizeLevel("normal")}
-                      className={`px-2 py-0.5 rounded transition ${
-                        fontSizeLevel === "normal"
+                      className={`px-2 py-0.5 rounded transition ${fontSizeLevel === "normal"
                           ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                      }`}
+                        }`}
                       title="স্বাভাবিক ফন্ট"
                     >
                       A
                     </button>
                     <button
                       onClick={() => setFontSizeLevel("large")}
-                      className={`px-2 py-0.5 rounded text-sm transition ${
-                        fontSizeLevel === "large"
+                      className={`px-2 py-0.5 rounded text-sm transition ${fontSizeLevel === "large"
                           ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                      }`}
+                        }`}
                       title="বড় ফন্ট"
                     >
                       A+
                     </button>
                     <button
                       onClick={() => setFontSizeLevel("xlarge")}
-                      className={`px-2 py-0.5 rounded text-base transition ${
-                        fontSizeLevel === "xlarge"
+                      className={`px-2 py-0.5 rounded text-base transition ${fontSizeLevel === "xlarge"
                           ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                      }`}
+                        }`}
                       title="অতি বড় ফন্ট"
                     >
                       A++
@@ -368,11 +365,10 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
                 {/* Feedback message */}
                 {commentFeedback.status && (
                   <div
-                    className={`p-3.5 rounded-lg text-xs flex items-center gap-2 ${
-                      commentFeedback.status === "moderated"
+                    className={`p-3.5 rounded-lg text-xs flex items-center gap-2 ${commentFeedback.status === "moderated"
                         ? "bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300 border border-red-200 dark:border-red-900"
                         : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900"
-                    }`}
+                      }`}
                   >
                     {commentFeedback.status === "moderated" ? (
                       <AlertTriangle size={16} className="shrink-0" />
@@ -457,7 +453,7 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
                 RIGHT: SIDEBAR WIDGETS (lg:col-span-4)
             ────────────────────────────────────────────────────────── */}
             <aside className="lg:col-span-4 flex flex-col gap-6 sticky top-20">
-              
+
               {/* 1. Trending News Widget */}
               <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-5 shadow-xs flex flex-col gap-4">
                 <div className="flex items-center gap-2 border-b border-[var(--border-color)] pb-3">

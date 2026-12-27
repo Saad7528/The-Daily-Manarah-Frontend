@@ -285,21 +285,19 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
             <div className="flex bg-[var(--bg-input)] p-1 rounded-md gap-1">
               <button
                 onClick={() => setActiveTab("trending")}
-                className={`w-1/2 py-2 text-xs font-bold rounded-md transition-all ${
-                  activeTab === "trending"
+                className={`w-1/2 py-2 text-xs font-bold rounded-md transition-all ${activeTab === "trending"
                     ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
                     : "text-[var(--text-secondary)] hover:opacity-90"
-                }`}
+                  }`}
               >
                 সর্বাধিক পঠিত
               </button>
               <button
                 onClick={() => setActiveTab("editors")}
-                className={`w-1/2 py-2 text-xs font-bold rounded-md transition-all ${
-                  activeTab === "editors"
+                className={`w-1/2 py-2 text-xs font-bold rounded-md transition-all ${activeTab === "editors"
                     ? "bg-[var(--bg-card)] text-[var(--accent-color)] shadow-xs"
                     : "text-[var(--text-secondary)] hover:opacity-90"
-                }`}
+                  }`}
               >
                 মতামত ও কলাম
               </button>
@@ -352,7 +350,7 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
             <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-2.5">
               <h3 className="font-serif font-black text-sm text-[var(--text-primary)] flex items-center gap-2">
                 <GraduationCap size={17} className="text-amber-500" />
-                <span>মানারা ইসলামিক একাডেমি</span>
+                <span>মানারাহ ইসলামিক একাডেমি</span>
               </h3>
               <span className="text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded">
                 ভর্তি চলছে
@@ -387,7 +385,7 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
       </div>
 
       {/* ══════════════════════════════════════════════════════════════
-          2. MIDDLE BAND A: মানারা ফাউন্ডেশন আপডেট ব্লক
+          2. MIDDLE BAND A: মানারাহ ফাউন্ডেশন আপডেট ব্লক
       ══════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden rounded-lg bg-[#0e3e4d] text-white border border-amber-500/25 p-6 md:p-8 shadow-sm">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-800/50 via-[#0e3e4d] to-[#071e26]" />
@@ -395,10 +393,10 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
           <div className="lg:col-span-7 space-y-3">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
               <HeartHandshake size={13} />
-              <span>মানারা ফাউন্ডেশন • নিবন্ধন নং: ৩৩০৯/২০২৫</span>
+              <span>মানারাহ ফাউন্ডেশন • নিবন্ধন নং: ৩৩০৯/২০২৫</span>
             </span>
             <h2 className="font-serif font-black text-xl md:text-2xl text-white leading-snug">
-              দাওয়াহ, শিক্ষা ও আর্তমানবতার সেবায় <span className="text-amber-400">মানারা ফাউন্ডেশন</span>
+              দাওয়াহ, শিক্ষা ও আর্তমানবতার সেবায় <span className="text-amber-400">মানারাহ ফাউন্ডেশন</span>
             </h2>
             <p className="text-xs md:text-sm text-slate-200 leading-relaxed">
               এতিম প্রতিপালন, শীতবস্ত্র ও বন্যার্তদের ত্রাণ, বিশুদ্ধ পানির টিউবওয়েল স্থাপন এবং কর্মসংস্থান সৃষ্টির মাধ্যমে একটি কল্যাণমুখী সমাজ গঠনে আমরা কাজ করে যাচ্ছি। আপনিও উপদেষ্টা বা ডোনার হিসেবে যুক্ত হতে পারেন।
@@ -445,14 +443,14 @@ export function HomeLayout({ initialPosts }: { initialPosts: NewsItem[] }) {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════
-          3. MIDDLE BAND B: মানারা এগ্রো — ফিচার্ড কার্ড ব্যান্ড
+          3. MIDDLE BAND B: মানারাহ এগ্রো — ফিচার্ড কার্ড ব্যান্ড
       ══════════════════════════════════════════════════════════════ */}
       <section className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-6 md:p-8 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-emerald-600 pb-3">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               <Sprout size={13} />
-              <span>মানারা এগ্রো — সরাসরি হোয়াটসঅ্যাপ অর্ডার</span>
+              <span>মানারাহ এগ্রো — সরাসরি হোয়াটসঅ্যাপ অর্ডার</span>
             </span>
             <h2 className="font-serif font-black text-xl md:text-2xl text-[var(--text-primary)] mt-0.5">
               খামারের জন্য মানসম্মত সাইলেজ, ফিড ও ঘাসের কাটিং

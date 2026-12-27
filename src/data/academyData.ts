@@ -21,7 +21,7 @@ export const ACADEMY_WHATSAPP_NUMBER = "8801717351674";
 export function getAcademyWhatsAppUrl(topic?: string): string {
   const message =
     topic ||
-    "আসসালামু আলাইকুম, আমি মানারা ইসলামিক একাডেমির ভর্তি ও শাখা সম্পর্কে তথ্য জানতে চাচ্ছি।";
+    "আসসালামু আলাইকুম, আমি মানারাহ ইসলামিক একাডেমির ভর্তি ও শাখা সম্পর্কে তথ্য জানতে চাচ্ছি।";
   return `https://wa.me/${ACADEMY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 

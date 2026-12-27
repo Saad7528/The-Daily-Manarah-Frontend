@@ -37,7 +37,7 @@ export default function ManarahAgroPage() {
           <div className="max-w-2xl space-y-4">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold text-amber-300">
               <Sprout size={14} />
-              <span>মানারা এগ্রো — খামার ও কৃষি সহায়তা</span>
+              <span>মানারাহ এগ্রো — খামার ও কৃষি সহায়তা</span>
             </span>
             <h1 className="font-serif text-3xl md:text-5xl font-black text-white leading-tight">
               মানসম্মত <span className="text-amber-400">গো-খাদ্য ও কৃষি উপকরণ</span> সরাসরি খামারে
@@ -96,11 +96,10 @@ export default function ManarahAgroPage() {
         <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-color)] pb-4">
           <button
             onClick={() => setActiveCategory("all")}
-            className={`px-4 py-2 rounded-md text-xs font-bold transition ${
-              activeCategory === "all"
+            className={`px-4 py-2 rounded-md text-xs font-bold transition ${activeCategory === "all"
                 ? "bg-[#0e3e4d] text-amber-300 dark:bg-amber-500 dark:text-slate-950 shadow-xs"
                 : "bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-color)] hover:border-amber-500"
-            }`}
+              }`}
           >
             সকল পণ্য ({agroProducts.length})
           </button>
@@ -111,11 +110,10 @@ export default function ManarahAgroPage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 rounded-md text-xs font-bold transition ${
-                  isActive
+                className={`px-4 py-2 rounded-md text-xs font-bold transition ${isActive
                     ? "bg-[#0e3e4d] text-amber-300 dark:bg-amber-500 dark:text-slate-950 shadow-xs"
                     : "bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-color)] hover:border-amber-500"
-                }`}
+                  }`}
               >
                 {cat.title} ({count})
               </button>

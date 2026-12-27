@@ -42,7 +42,7 @@ export function AdminHeader({ onMenuToggle }: AdminHeaderProps) {
   return (
     <header className="sticky top-0 z-30 h-16 w-full bg-[var(--bg-card)]/90 backdrop-blur-md border-b border-[var(--border-color)] px-4 lg:px-8 transition-colors duration-300">
       <div className="h-full flex items-center justify-between gap-4">
-        
+
         {/* Left Side: Mobile Menu Button & Breadcrumb */}
         <div className="flex items-center gap-3">
           <button
@@ -82,7 +82,7 @@ export function AdminHeader({ onMenuToggle }: AdminHeaderProps) {
 
         {/* Right Side: Quick Action, Theme, Notifications & User Menu */}
         <div className="flex items-center gap-2 sm:gap-3">
-          
+
           {/* Quick Write News Button */}
           <Link
             href="/admin/editor"
@@ -97,18 +97,16 @@ export function AdminHeader({ onMenuToggle }: AdminHeaderProps) {
             <button
               onClick={() => setTheme("light")}
               title="লাইট মোড"
-              className={`p-1.5 rounded-full transition ${
-                theme === "light" ? "bg-white text-amber-500 shadow-sm" : "text-slate-400 hover:text-slate-600"
-              }`}
+              className={`p-1.5 rounded-full transition ${theme === "light" ? "bg-white text-amber-500 shadow-sm" : "text-slate-400 hover:text-slate-600"
+                }`}
             >
               <Sun size={14} />
             </button>
             <button
               onClick={() => setTheme("dark")}
               title="ডার্ক মোড"
-              className={`p-1.5 rounded-full transition ${
-                theme === "dark" ? "bg-zinc-800 text-blue-400 shadow-sm" : "text-slate-400 hover:text-slate-200"
-              }`}
+              className={`p-1.5 rounded-full transition ${theme === "dark" ? "bg-zinc-800 text-blue-400 shadow-sm" : "text-slate-400 hover:text-slate-200"
+                }`}
             >
               <Moon size={14} />
             </button>

@@ -6,7 +6,7 @@ export default function AboutUsPage() {
     <div className="max-w-4xl mx-auto px-6 py-12">
       {/* Main Card */}
       <div className="bg-white dark:bg-slate-900 shadow-md rounded-2xl p-8 md:p-12 border border-slate-100 dark:border-slate-800">
-        
+
         {/* Header Section */}
         <div className="flex items-center space-x-3 mb-8 border-b border-slate-100 dark:border-slate-800 pb-6">
           <div className="p-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl">
@@ -69,9 +69,9 @@ export default function AboutUsPage() {
               <Mail className="w-5 h-5 text-emerald-500" />
               <span>যোগাযোগের ঠিকানা (Contact Information)</span>
             </h2>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm">
-              
+
               <div className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-slate-900/50">
                 <MapPin className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                 <div>

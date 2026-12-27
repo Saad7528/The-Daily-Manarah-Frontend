@@ -31,10 +31,10 @@ export default function ManarahAcademyPage() {
         <div className="relative max-w-6xl mx-auto z-10 text-center space-y-5">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-bold text-amber-300">
             <GraduationCap size={15} />
-            <span>মানারা ফাউন্ডেশন পরিচালিত দ্বীনি ও আধুনিক শিক্ষাপ্রতিষ্ঠান</span>
+            <span>মানারাহ ফাউন্ডেশন পরিচালিত দ্বীনি ও আধুনিক শিক্ষাপ্রতিষ্ঠান</span>
           </span>
           <h1 className="font-serif text-3xl md:text-5xl font-black text-white">
-            মানারা ইসলামিক <span className="text-amber-400">একাডেমি</span>
+            মানারাহ ইসলামিক <span className="text-amber-400">একাডেমি</span>
           </h1>
           <p className="text-slate-200 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">
             পবিত্র কুরআন ও সুন্নাহর বিশুদ্ধ শিক্ষার পাশাপাশি যুগোপযোগী সাধারণ শিক্ষার সমন্বয়ে নৈতিক, দক্ষ ও আদর্শ প্রজন্ম গড়ে তোলার এক বিশ্বস্ত প্রতিষ্ঠান।
@@ -129,7 +129,7 @@ export default function ManarahAcademyPage() {
 
                   <a
                     href={getAcademyWhatsAppUrl(
-                      `আসসালামু আলাইকুম, আমি মানারা ইসলামিক একাডেমির "${branch.name}"-এ ভর্তি সম্পর্কে জানতে চাই।`
+                      `আসসালামু আলাইকুম, আমি মানারাহ ইসলামিক একাডেমির "${branch.name}"-এ ভর্তি সম্পর্কে জানতে চাই।`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -183,7 +183,7 @@ export default function ManarahAcademyPage() {
                 <span>এতিম ও মেধাবী শিক্ষার্থীদের জন্য বিশেষ শিক্ষাবৃত্তি</span>
               </h4>
               <p className="text-xs text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
-                মানারা ফাউন্ডেশনের তত্ত্বাবধানে অসচ্ছল, এতিম ও মেধাবী শিক্ষার্থীদের জন্য আংশিক ও পূর্ণ বৃত্তির ব্যবস্থা রয়েছে।
+                মানারাহ ফাউন্ডেশনের তত্ত্বাবধানে অসচ্ছল, এতিম ও মেধাবী শিক্ষার্থীদের জন্য আংশিক ও পূর্ণ বৃত্তির ব্যবস্থা রয়েছে।
               </p>
             </div>
             <Link
@@ -251,7 +251,7 @@ export default function ManarahAcademyPage() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-xs text-[var(--text-secondary)]">
               <span className="flex items-center gap-1.5">
                 <MapPin size={15} className="text-emerald-600 shrink-0" />
-                গড়েয়া রোড (মানারা ইসলামিক একাডেমি), ঠাকুরগাঁও, বাংলাদেশ
+                গড়েয়া রোড (মানারাহ ইসলামিক একাডেমি), ঠাকুরগাঁও, বাংলাদেশ
               </span>
               <span className="flex items-center gap-1.5">
                 <Phone size={15} className="text-emerald-600 shrink-0" />

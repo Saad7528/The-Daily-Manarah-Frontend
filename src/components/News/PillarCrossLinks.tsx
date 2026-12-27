@@ -9,7 +9,7 @@ import {
 
 const pillars = [
   {
-    title: "মানারা ফাউন্ডেশন",
+    title: "মানারাহ ফাউন্ডেশন",
     badge: "মানবসেবা ও দাওয়াহ",
     description:
       "এতিম প্রতিপালন, জরুরি ত্রাণ ও দ্বীনি শিক্ষায় আমাদের সার্বিক কার্যক্রম দেখুন এবং উপদেষ্টা বা ডোনার হিসেবে যুক্ত হোন।",
@@ -19,7 +19,7 @@ const pillars = [
     accent: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10",
   },
   {
-    title: "মানারা ইসলামিক একাডেমি",
+    title: "মানারাহ ইসলামিক একাডেমি",
     badge: "ভর্তি ও নোটিশ",
     description:
       "আবাসিক ও অনাবাসিক শাখায় কুরআন ও আধুনিক শিক্ষার সমন্বিত পাঠদান—ভর্তি তথ্য ও সাম্প্রতিক নোটিশ বোর্ড দেখুন।",
@@ -29,7 +29,7 @@ const pillars = [
     accent: "text-amber-600 dark:text-amber-400 bg-amber-500/10",
   },
   {
-    title: "মানারা এগ্রো",
+    title: "মানারাহ এগ্রো",
     badge: "খামার ও কৃষি পণ্য",
     description:
       "মানসম্মত ভুট্টা সাইলেজ, ক্যাটল ফিড, হাইব্রিড ঘাসের কাটিং ও পোল্ট্রি লিটার সরাসরি হোয়াটসঅ্যাপে অর্ডার করুন।",
@@ -43,13 +43,13 @@ const pillars = [
 export function PillarCrossLinks() {
   return (
     <section
-      aria-label="মানারার অন্যান্য উদ্যোগ"
+      aria-label="মানারাহর অন্যান্য উদ্যোগ"
       className="my-4 pt-6 border-t border-[var(--border-color)] space-y-4"
     >
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-serif font-black text-base md:text-lg text-[var(--text-primary)]">
-            মানারার অন্যান্য কার্যক্রম ও উদ্যোগ
+            মানারাহর অন্যান্য কার্যক্রম ও উদ্যোগ
           </h3>
           <p className="text-[11px] text-[var(--text-secondary)]">
             সংবাদের পাশাপাশি আমাদের ফাউন্ডেশন, একাডেমি ও এগ্রো সেবা সম্পর্কে জানুন

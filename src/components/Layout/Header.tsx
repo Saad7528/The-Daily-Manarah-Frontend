@@ -48,9 +48,9 @@ const categories = [
 ];
 
 const corePillars = [
-  { name: "মানারা ফাউন্ডেশন", href: "/manarah-foundation", icon: HeartHandshake },
-  { name: "মানারা ইসলামিক একাডেমি", href: "/manarah-academy", icon: GraduationCap },
-  { name: "মানারা এগ্রো", href: "/manarah-agro", icon: Sprout }
+  { name: "মানারাহ ফাউন্ডেশন", href: "/manarah-foundation", icon: HeartHandshake },
+  { name: "মানারাহ ইসলামিক একাডেমি", href: "/manarah-academy", icon: GraduationCap },
+  { name: "মানারাহ এগ্রো", href: "/manarah-agro", icon: Sprout }
 ];
 
 export function Header() {
@@ -175,7 +175,7 @@ export function Header() {
       {/* ➔ 1. TOP BAR (Dates, Weather, Live Marquee Ticker & Theme Toggle) */}
       <div className="w-full bg-[var(--bg-input)]/80 border-b border-[var(--border-color)] text-xs py-1.5 md:py-2 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-          
+
           {/* Dates & Weather */}
           <div className="flex items-center gap-2 md:gap-3 text-[var(--text-secondary)] text-[11px] font-medium overflow-hidden">
             <span className="font-semibold text-[var(--text-primary)] truncate">{dates.bn}</span>
@@ -190,7 +190,7 @@ export function Header() {
 
           {/* Right Utility: Live Scrolling Ticker + Desktop Theme Toggle */}
           <div className="hidden md:flex items-center gap-3 justify-end">
-            
+
             {/* Scrolling Live Ticker */}
             <div className="flex items-center gap-2 overflow-hidden w-64 bg-[var(--bg-card)] px-2.5 py-1 rounded-md border border-[var(--border-color)]">
               <span className="shrink-0 flex items-center gap-1 font-bold text-[10px] text-red-600 uppercase">
@@ -211,22 +211,20 @@ export function Header() {
             <div className="flex items-center bg-[var(--bg-card)] border border-[var(--border-color)] rounded-md p-0.5">
               <button
                 onClick={() => setTheme("light")}
-                className={`p-1.5 rounded transition ${
-                  theme === "light"
+                className={`p-1.5 rounded transition ${theme === "light"
                     ? "bg-amber-500 text-slate-950 font-bold"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
+                  }`}
                 title="লাইট মোড"
               >
                 <Sun size={13} />
               </button>
               <button
                 onClick={() => setTheme("dark")}
-                className={`p-1.5 rounded transition ${
-                  theme === "dark"
+                className={`p-1.5 rounded transition ${theme === "dark"
                     ? "bg-slate-900 text-amber-400 font-bold"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
+                  }`}
                 title="ডার্ক মোড"
               >
                 <Moon size={13} />
@@ -241,7 +239,7 @@ export function Header() {
       {/* ➔ 2. LOCATION BAR WIDGET (সারাদেশের খবর) */}
       <div className="hidden md:block w-full py-2 border-b border-[var(--border-color)] text-xs bg-[var(--bg-card)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          
+
           <div className="flex items-center gap-2 text-[var(--text-secondary)]">
             <MapPin size={14} className="text-[var(--accent-color)]" />
             <span className="font-semibold text-[var(--text-primary)]">সারাদেশের খবর:</span>
@@ -374,7 +372,7 @@ export function Header() {
               className="flex items-center gap-1.5 bg-[#0e3e4d] hover:bg-[#092b36] text-amber-300 text-xs font-bold px-4 py-2 rounded-md border border-amber-400/30 transition"
             >
               <Sprout size={14} className="text-amber-400" />
-              <span>মানারা এগ্রো</span>
+              <span>মানারাহ এগ্রো</span>
             </Link>
           </div>
 
@@ -408,11 +406,10 @@ export function Header() {
           <div className="hidden md:flex items-center gap-0.5 -ml-2 overflow-x-auto scrollbar-none">
             <Link
               href="/"
-              className={`px-3 py-3 text-xs lg:text-sm font-bold whitespace-nowrap transition ${
-                pathname === "/"
+              className={`px-3 py-3 text-xs lg:text-sm font-bold whitespace-nowrap transition ${pathname === "/"
                   ? "text-[var(--accent-color)] border-b-2 border-[var(--accent-color)]"
                   : "text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-primary)]"
-              }`}
+                }`}
             >
               প্রচ্ছদ
             </Link>
@@ -422,11 +419,10 @@ export function Header() {
                 <Link
                   key={cat.slug}
                   href={`/category/${cat.slug}`}
-                  className={`px-2.5 py-3 text-xs lg:text-sm font-semibold whitespace-nowrap transition ${
-                    isCatActive
+                  className={`px-2.5 py-3 text-xs lg:text-sm font-semibold whitespace-nowrap transition ${isCatActive
                       ? "text-[var(--accent-color)] border-b-2 border-[var(--accent-color)]"
                       : "text-[var(--text-primary)] hover:text-[var(--accent-color)] hover:bg-[var(--bg-primary)]"
-                  }`}
+                    }`}
                 >
                   {cat.name}
                 </Link>
@@ -445,11 +441,10 @@ export function Header() {
                   <Link
                     key={pillar.href}
                     href={pillar.href}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap transition border ${
-                      isActive
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap transition border ${isActive
                         ? "bg-[#0e3e4d] text-amber-300 border-[#0e3e4d] dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500"
                         : "bg-[var(--bg-input)] text-[var(--text-primary)] border-[var(--border-color)] hover:border-[var(--accent-color)] hover:text-[var(--accent-color)]"
-                    }`}
+                      }`}
                   >
                     <Icon size={13} className={isActive ? "" : "text-[var(--accent-color)]"} />
                     <span>{pillar.name}</span>
@@ -640,21 +635,19 @@ export function Header() {
               <div className="flex items-center bg-[var(--bg-input)] border border-[var(--border-color)] rounded-md p-0.5">
                 <button
                   onClick={() => setTheme("light")}
-                  className={`px-3 py-1 text-xs rounded transition ${
-                    theme === "light"
+                  className={`px-3 py-1 text-xs rounded transition ${theme === "light"
                       ? "bg-amber-500 text-slate-950 font-bold"
                       : "text-[var(--text-secondary)]"
-                  }`}
+                    }`}
                 >
                   লাইট
                 </button>
                 <button
                   onClick={() => setTheme("dark")}
-                  className={`px-3 py-1 text-xs rounded transition ${
-                    theme === "dark"
+                  className={`px-3 py-1 text-xs rounded transition ${theme === "dark"
                       ? "bg-slate-900 text-amber-400 font-bold"
                       : "text-[var(--text-secondary)]"
-                  }`}
+                    }`}
                 >
                   ডার্ক
                 </button>
