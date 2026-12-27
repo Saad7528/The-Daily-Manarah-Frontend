@@ -40,3 +40,33 @@ const pillars = [
   },
 ];
 
+export function PillarCrossLinks() {
+  return (
+    <section
+      aria-label="মানারার অন্যান্য উদ্যোগ"
+      className="my-4 pt-6 border-t border-[var(--border-color)] space-y-4"
+    >
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="font-serif font-black text-base md:text-lg text-[var(--text-primary)]">
+            মানারার অন্যান্য কার্যক্রম ও উদ্যোগ
+          </h3>
+          <p className="text-[11px] text-[var(--text-secondary)]">
+            সংবাদের পাশাপাশি আমাদের ফাউন্ডেশন, একাডেমি ও এগ্রো সেবা সম্পর্কে জানুন
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {pillars.map((pillar) => {
+          const Icon = pillar.icon;
+          return (
+            <Link
+              key={pillar.href}
+              href={pillar.href}
+              className="group bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[var(--accent-color)] rounded-lg p-4 flex flex-col justify-between gap-3 shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${pillar.accent}`}
