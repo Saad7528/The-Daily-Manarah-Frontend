@@ -70,3 +70,32 @@ export function PillarCrossLinks() {
                 <div className="flex items-center justify-between gap-2">
                   <div
                     className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${pillar.accent}`}
+                  >
+                    <Icon size={18} />
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[var(--bg-input)] text-[var(--text-secondary)]">
+                    {pillar.badge}
+                  </span>
+                </div>
+                <h4 className="font-serif font-black text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-color)] transition-colors">
+                  {pillar.title}
+                </h4>
+                <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent-color)] pt-2 border-t border-[var(--border-color)]">
+                <span>{pillar.cta}</span>
+                <ArrowRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
