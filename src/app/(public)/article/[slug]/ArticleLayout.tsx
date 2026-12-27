@@ -5,6 +5,7 @@ import Link from "next/link";
 import { TTSPlayer } from "@/components/News/TTSPlayer";
 import { QuickSummary } from "@/components/News/QuickSummary";
 import { HotShare } from "@/components/News/HotShare";
+import { PillarCrossLinks } from "@/components/News/PillarCrossLinks";
 import {
   ShieldCheck,
   User,
@@ -622,5 +623,3 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
     </>
   );
 }
-
-
