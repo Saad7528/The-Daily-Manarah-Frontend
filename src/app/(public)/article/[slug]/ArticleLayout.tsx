@@ -350,6 +350,9 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
                 />
               </div>
 
+              {/* 9.5 Cross-Link Cards for Foundation, Academy & Agro */}
+              <PillarCrossLinks />
+
               {/* 10. COMMENT SECTION */}
               <div className="flex flex-col gap-5 pt-6 border-t border-[var(--border-color)]">
                 <div className="flex items-center justify-between">
@@ -623,3 +626,5 @@ export function ArticleLayout({ initialPost }: { initialPost: any }) {
     </>
   );
 }
+
+
